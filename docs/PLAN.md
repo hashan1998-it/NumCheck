@@ -60,7 +60,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - Git repository initialised with a sensible `.gitignore`. Existing `docs/` folder is the first commit.
   - Pushed to a new GitHub repository.
 
-- [ ] **T-002 Tooling** (S)
+- [x] **T-002 Tooling** (S)
   - Prettier configured with the Tailwind plugin.
   - Vitest installed. One example test passes.
   - shadcn/ui initialised with lucide icons. `Button` renders on the home page.
