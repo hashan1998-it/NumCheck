@@ -12,8 +12,8 @@ colors:
     canvas: "#f3f5f7"
     surface: "#ffffff"
     ink: "#000000"
-    body: "#5f6266"
-    muted: "#a7a9ac"
+    ink-secondary: "#5f6266"
+    ink-disabled: "#a7a9ac"
     hairline: "#dfe1e4"
     hairline-strong: "#8a8f96"
     focus-ring: "#1d4ed8"
@@ -43,8 +43,8 @@ colors:
     canvas: "#0f1216"
     surface: "#181c21"
     ink: "#f2f4f6"
-    body: "#a3a9b1"
-    muted: "#5d636b"
+    ink-secondary: "#a3a9b1"
+    ink-disabled: "#5d636b"
     hairline: "#2c3239"
     hairline-strong: "#6b727b"
     focus-ring: "#7b96ff"
@@ -157,7 +157,7 @@ components:
     height: 44px
   button-muted:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.body}"
+    textColor: "{colors.ink-secondary}"
     borderColor: "{colors.hairline}"
     typography: "{typography.ui}"
     rounded: "{rounded.full}"
@@ -211,7 +211,7 @@ components:
     height: 8px
   timestamp-pill:
     backgroundColor: "{colors.canvas}"
-    textColor: "{colors.body}"
+    textColor: "{colors.ink-secondary}"
     typography: "{typography.caption}"
     rounded: "{rounded.md}"
   owner-response-card:
@@ -227,7 +227,7 @@ components:
     padding: "{spacing.lg}"
   footer:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.body}"
+    textColor: "{colors.ink-secondary}"
     borderColor: "{colors.hairline}"
 ---
 
@@ -283,10 +283,10 @@ All tokens are defined for light and dark themes in the front matter. Every text
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `ink` | `#000000` | `#f2f4f6` | Headings, numbers, main text |
-| `body` | `#5f6266` | `#a3a9b1` | Secondary text, metadata, placeholders |
-| `muted` | `#a7a9ac` | `#5d636b` | Disabled text and decorative icons only. **Never** for readable text: it does not meet 4.5:1 |
+| `ink-secondary` | `#5f6266` | `#a3a9b1` | Secondary text, metadata, placeholders |
+| `ink-disabled` | `#a7a9ac` | `#5d636b` | Disabled text and decorative icons only. **Never** for readable text: it does not meet 4.5:1 |
 
-The source system used `#6b6d70` for body text. It is darkened to `#5f6266` so it passes 4.5:1 on the gray canvas, not only on white.
+The source system used `#6b6d70` for secondary text. It is darkened to `#5f6266` so it passes 4.5:1 on the gray canvas, not only on white.
 
 ### 2.3 Risk levels
 
@@ -398,7 +398,7 @@ Form fields use `md`, not `full`. The source system rounds text inputs fully, bu
 | `button-primary` | Blue fill, white label, pill, 44px tall | "Check", "Report this number", "Submit report" |
 | `button-outline` | White fill, blue label and border | "Sign in", "Edit my report" |
 | `button-outline-neutral` | White fill, ink label, hairline border | "Cancel", menu |
-| `button-muted` | White fill, body label, hairline border | "Not now" |
+| `button-muted` | White fill, `ink-secondary` label, hairline border | "Not now" |
 
 Rules:
 - One primary button per screen area.
@@ -410,7 +410,7 @@ Rules:
 
 - Full width on mobile, 560px max on desktop. 52px tall, `full` radius, `hairline-strong` border.
 - Phone icon on the left, the `Check` button inside on the right.
-- Typed text uses `number` (monospace), placeholder uses `body` in Mulish: "e.g. 077 123 4567".
+- Typed text uses `number` (monospace), placeholder uses `ink-secondary` in Mulish: "e.g. 077 123 4567".
 - Error message sits below in `risk-high-text`, with an alert icon, linked to the input with `aria-describedby`.
 
 ### 7.3 Risk badge
@@ -508,7 +508,7 @@ Safe            █░░░░░░░░░░░░░░  1
 ### 7.12 Navigation and footer
 
 - **Nav bar:** white with a hairline bottom border. Left: "NumCheck" wordmark in `heading`, ink. Right: theme toggle, then "Sign in" (`button-outline`) or the user menu. On number pages, a compact search pill appears in the nav on desktop.
-- **Footer:** white with a hairline top border. Links in `body`: Terms, Privacy, Reporting guidelines, Contact. A one-line disclaimer: "Reports are user opinions. NumCheck does not verify them."
+- **Footer:** white with a hairline top border. Links in `ink-secondary`: Terms, Privacy, Reporting guidelines, Contact. A one-line disclaimer: "Reports are user opinions. NumCheck does not verify them."
 
 ## 8. Icons, Motion and Copy
 
@@ -517,7 +517,7 @@ These rules keep the UI from looking generic or machine-made.
 ### 8.1 Icons
 
 - One set: **lucide**. 16px inside text and badges, 18px in buttons and nav, stroke 1.5.
-- Icon color follows the text next to it (`body`, or the risk `text` color inside a badge).
+- Icon color follows the text next to it (`ink-secondary`, or the risk `text` color inside a badge).
 - 8px gap between an icon and its label.
 - No emoji anywhere in the UI: not in buttons, badges, counts, headings or empty states.
 - Icon-only buttons (flag, theme toggle, menu) always have an `aria-label`.
@@ -597,7 +597,7 @@ Every task that changes a screen gets an unslop review before its pull request:
 ### Don't
 - Don't use red, amber, green or violet for anything other than their risk meaning.
 - Don't put a red fill on any button.
-- Don't use `muted` for text people need to read.
+- Don't use `ink-disabled` for text people need to read.
 - Don't add a third font weight.
 - Don't use emoji in the UI.
 - Don't use anything in section 8.4.
