@@ -189,7 +189,7 @@ A standalone web application. Users access it through a browser on mobile or des
 | NFR-PRIV-02 | Privacy | The system shall never publish a number owner's name or personal details. | Must |
 | NFR-PRIV-03 | Privacy | Dispute contact emails shall be visible to admins only. | Must |
 | NFR-USE-01 | Usability | The UI shall be mobile-first and usable on screens 360px wide. | Must |
-| NFR-USE-02 | Usability | The UI shall be available in English and Sinhala. | Should |
+| NFR-USE-02 | Usability | The UI shall be available in English and Sinhala. v1 is English only; all UI text is kept in a message file so Sinhala can be added in v2 without changing components. | Could (v2) |
 | NFR-ACC-01 | Accessibility | Risk levels shall not rely on color alone; each shall also have a text label and icon. | Must |
 | NFR-ACC-02 | Accessibility | Pages shall be keyboard-navigable and meet WCAG 2.1 AA contrast. | Should |
 | NFR-MAINT-01 | Maintainability | Core logic (number normalization, risk scoring, content filtering) shall be covered by unit tests. | Must |
@@ -199,6 +199,7 @@ A standalone web application. Users access it through a browser on mobile or des
 
 - Mobile app
 - AI-based scam detection
+- Sinhala UI (planned for v2)
 - Tamil language
 - OTP-based automatic ownership verification (planned for v2)
 - Showing a number owner's name or personal details (never planned)

@@ -319,10 +319,10 @@ Each bar also shows the category name and count as text, so color is never the o
 | Font | Weights | Use | Why |
 |---|---|---|---|
 | **Mulish** | 500, 700 | All UI text | Open-source substitute for the source system's commercial font, with the same warm, geometric feel |
-| **Noto Sans Sinhala** | 500, 700 | Sinhala text (T-062) | Mulish has no Sinhala glyphs; Noto Sans Sinhala matches its weight and size well |
+| **Noto Sans Sinhala** | 500, 700 | Sinhala text (v2) | Mulish has no Sinhala glyphs; Noto Sans Sinhala matches its weight and size well |
 | **JetBrains Mono** | 700 | Phone numbers only | Clear `0`/`O` and `1`/`l`, digits line up |
 
-All fonts load through `next/font` to avoid layout shift. The font stack is `Mulish, "Noto Sans Sinhala", system-ui, sans-serif`, so Sinhala characters fall through to Noto automatically.
+All fonts load through `next/font` to avoid layout shift. The font stack is `Mulish, system-ui, sans-serif`. When Sinhala is added in v2, it becomes `Mulish, "Noto Sans Sinhala", system-ui, sans-serif`, so Sinhala characters fall through to Noto automatically.
 
 ### 3.2 Scale
 
@@ -343,7 +343,7 @@ All fonts load through `next/font` to avoid layout shift. The font stack is `Mul
 - Two weights only: 500 for reading, 700 for anything that acts or signals.
 - Hierarchy comes from size and weight, not color. Color is for risk and actions.
 - Body text is never below 16px, so it stays readable on small phones and for older users.
-- Sinhala text uses a line height of at least 1.6, because Sinhala letters have taller marks above and below the line.
+- Sinhala text (v2) uses a line height of at least 1.6, because Sinhala letters have taller marks above and below the line.
 
 ## 4. Layout
 

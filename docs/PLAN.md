@@ -224,10 +224,6 @@ Pure TypeScript, no database or UI. Write the tests first.
 - [ ] **T-061 Sitemap** (S) — NFR-SEO-02 _(cut if late)_
   - `/sitemap.xml` lists numbers with visible reports. `robots.txt` blocks `/admin` and `/account`.
 
-- [ ] **T-062 Sinhala UI** (M) — NFR-USE-02 _(cut if late)_
-  - `messages/si.json` with every string translated. Language switch in the header, saved in a cookie.
-  - Noto Sans Sinhala (500, 700) loads through `next/font` with no layout shift, and Sinhala text uses a line height of at least 1.6 (DESIGN.md 3.3).
-
 ### Phase 7 – Quality and launch (Sprint 5)
 
 - [ ] **T-070 E2E tests** (L) — Design 11
@@ -261,6 +257,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 - OTP-based automatic ownership verification for disputes
 - AI check: paste an SMS and get a scam likelihood
+- Sinhala UI (NFR-USE-02): `messages/si.json`, a language switch, Noto Sans Sinhala with a line height of at least 1.6 (DESIGN.md 3.3). Decide first whether the language comes from a cookie or the URL, because a cookie makes every page dynamic under Cache Components
 - Tamil language
 - Weekly "Top reported numbers" page
 - Android app with incoming call warnings
