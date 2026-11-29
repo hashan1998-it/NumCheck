@@ -91,7 +91,8 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - A temporary `/styleguide` page shows buttons, search pill, text input, every risk badge and banner, the tally pill, a number card and the type scale in both themes.
 
 - [ ] **T-006 Deploy the skeleton** (S)
-  - App is live on Vercel with dev environment variables set.
+  - App is live on Vercel. Functions run in Mumbai (`bom1`), next to `numcheck-prod`, on Node 24.
+  - Production has `numcheck-prod`'s URL and publishable key. Preview has no Supabase variables until a staging database is decided (before the first page that reads data on a preview, around T-032), so previews can never write to production.
   - Every pull request gets a preview URL.
 
 ### Phase 1 – Core logic (Sprint 1)
@@ -239,7 +240,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Lighthouse (mobile) on the deployed home and number pages: Performance 90+, Accessibility 95+, SEO 95+.
 
 - [ ] **T-073 Production setup** (M) — NFR-COST-01
-  - Migrations applied to `numcheck-prod`. Production env variables set on Vercel.
+  - Migrations applied to `numcheck-prod`. Production env variables on Vercel checked (set in T-006).
   - Google OAuth configured for the production URL.
   - Admin account created in production.
 

@@ -66,6 +66,8 @@ Supabase exposes the database through a public API, using a key that ships to th
 
 Database schema changes are kept as SQL migration files in the repository (`supabase/migrations/`). Locally they are applied with `npx supabase db reset`, which also loads the seed data. In production they are applied with `npx supabase db push` to the linked `numcheck-prod` project, in the same order.
 
+On Vercel, only the Production environment has Supabase variables (`numcheck-prod`). Preview deployments get none until a staging database is decided, so a preview can never write to the production database.
+
 Supabase API keys use the current names: the **publishable key** (`sb_publishable_…`) is safe in the browser and is limited by RLS; the **secret key** (`sb_secret_…`) bypasses RLS and is never used by the app.
 
 ## 4. Data Model
