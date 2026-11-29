@@ -20,4 +20,12 @@ describe("cn", () => {
     const defaults = "bg-primary text-sm";
     expect(cn(defaults, "bg-red-500")).toBe("text-sm bg-red-500");
   });
+
+  it("keeps a type token when a text color is added", () => {
+    expect(cn("text-ui", "text-on-primary")).toBe("text-ui text-on-primary");
+  });
+
+  it("keeps the last type token when two type tokens conflict", () => {
+    expect(cn("text-body", "text-caption")).toBe("text-caption");
+  });
 });
