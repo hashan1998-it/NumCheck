@@ -42,6 +42,7 @@ A community web platform where people report their experiences with phone number
 
 - Mobile app
 - AI-based scam detection
+- Sinhala UI (planned for v2; v1 is English only)
 - Tamil language support
 - OTP-based automatic ownership verification for disputes (planned for v2; v1 uses a manual dispute process)
 - Showing the owner's name or personal details for a number (never planned, for privacy reasons)

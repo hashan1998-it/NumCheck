@@ -338,7 +338,7 @@ The visual design system (colors, type, spacing, components) is defined in [DESI
 - Mobile-first, one column, large tap targets.
 - Risk level always shown as **icon + text + color**, never color alone (NFR-ACC-01).
 - Neutral, factual wording (FR-PAGE-05).
-- All UI text kept in message files (`messages/en.json`) from the start, so adding Sinhala later (NFR-USE-02) only needs a new `si.json`.
+- All UI text kept in message files (`messages/en.json`) from the start, so adding Sinhala in v2 (NFR-USE-02) only needs a new `si.json`. v1 is English only.
 
 ### 9.2 Home page `/`
 
@@ -463,5 +463,5 @@ num-check/
 | D4 | Soft delete reports (`status = removed`) | Hard delete | Keeps an audit trail for disputes and legal requests |
 | D5 | Save `reporter_was_new` on each report | Look up account age at read time | The weight must reflect the account's age when the report was made |
 | D6 | Manual dispute verification via code sent back from the number | SMS OTP | Free; OTP planned for v2 |
-| D7 | UI text in message files from day one | Hard-coded text | Makes Sinhala support a small change later |
+| D7 | UI text in message files from day one, English only in v1 | Hard-coded text | Keeps every string in one place, handles plurals ("1 person" / "12 people"), and makes Sinhala in v2 a new file instead of a rewrite |
 | D8 | Development database runs locally with the Supabase CLI; only production is a cloud project | Separate `numcheck-dev` cloud project | The free plan allows 2 active projects and one is already used by another project; a local database also resets in seconds, works offline and is the same setup CI uses |
