@@ -82,7 +82,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - next-intl installed. All UI text comes from `messages/en.json`.
   - The home page shows a heading from the messages file.
 
-- [ ] **T-007 Design tokens** (M) — [DESIGN.md](DESIGN.md), NFR-ACC-01, NFR-ACC-02 — do this right after T-002
+- [x] **T-007 Design tokens** (M) — [DESIGN.md](DESIGN.md), NFR-ACC-01, NFR-ACC-02 — do this right after T-002
   - Light and dark color tokens from DESIGN.md section 2 are CSS variables in `globals.css`, mapped onto the shadcn variables and into Tailwind, including every risk level's `surface`, `text` and `solid`.
   - Radius tokens (`sm`, `md`, `lg`, `full`) and the type scale from section 3.2 are available as Tailwind utilities.
   - Mulish (500, 700) and JetBrains Mono (700) load through `next/font` with no layout shift.
