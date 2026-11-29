@@ -2,3 +2,4 @@ docs/
 AGENTS.md
 package-lock.json
 next-env.d.ts
+supabase/config.jsonc

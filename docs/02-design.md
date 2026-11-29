@@ -60,10 +60,13 @@ Supabase exposes the database through a public API, using a key that ships to th
 
 | Environment | Next.js | Database |
 |---|---|---|
-| Development | `npm run dev` on the developer's machine | Supabase project `numcheck-dev` |
-| Production | Vercel | Supabase project `numcheck-prod` |
+| Development | `npm run dev` on the developer's machine | Local Supabase, started with `npx supabase start` (runs in Docker) |
+| CI | GitHub Actions | Local Supabase on the runner, for database and E2E tests |
+| Production | Vercel | Supabase cloud project `numcheck-prod` |
 
-Database schema changes are kept as SQL migration files in the repository (`supabase/migrations/`) and applied to both projects in the same order.
+Database schema changes are kept as SQL migration files in the repository (`supabase/migrations/`). Locally they are applied with `npx supabase db reset`, which also loads the seed data. In production they are applied with `npx supabase db push` to the linked `numcheck-prod` project, in the same order.
+
+Supabase API keys use the current names: the **publishable key** (`sb_publishable_…`) is safe in the browser and is limited by RLS; the **secret key** (`sb_secret_…`) bypasses RLS and is never used by the app.
 
 ## 4. Data Model
 
@@ -196,7 +199,7 @@ Notes:
 | Zod validation in every Server Action | NFR-SEC-03 |
 | React escapes text by default; user text is never rendered as raw HTML | NFR-SEC-04 |
 | Admin routes check the role on the server, not only in the UI | FR-ADMIN-01 |
-| Secret keys (Supabase service role) are never used in user-facing code | NFR-SEC-02 |
+| The Supabase secret key (bypasses RLS) is never used by the app, on the server or in the browser | NFR-SEC-02 |
 
 ## 6. Routes
 
@@ -461,3 +464,4 @@ num-check/
 | D5 | Save `reporter_was_new` on each report | Look up account age at read time | The weight must reflect the account's age when the report was made |
 | D6 | Manual dispute verification via code sent back from the number | SMS OTP | Free; OTP planned for v2 |
 | D7 | UI text in message files from day one | Hard-coded text | Makes Sinhala support a small change later |
+| D8 | Development database runs locally with the Supabase CLI; only production is a cloud project | Separate `numcheck-dev` cloud project | The free plan allows 2 active projects and one is already used by another project; a local database also resets in seconds, works offline and is the same setup CI uses |

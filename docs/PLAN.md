@@ -66,17 +66,17 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - shadcn/ui initialised with lucide icons. `Button` renders on the home page.
   - `npm run lint`, `npm run typecheck`, `npm run format` and `npm run test` exist and pass.
 
-- [ ] **T-003 CI pipeline** (S)
+- [x] **T-003 CI pipeline** (S)
   - GitHub Actions workflow runs lint, typecheck, test and build on every push and pull request.
   - A deliberately broken commit on a test branch turns the check red.
   - `main` is protected: merging requires a pull request and a green check.
 
 - [ ] **T-004 Supabase projects** (S)
-  - Two Supabase projects created: `numcheck-dev` and `numcheck-prod`.
-  - Dev URL and anon key are in `.env.local`. `.env.example` lists the variable names without values.
-  - Supabase CLI installed and linked to `numcheck-dev`. `supabase/migrations/` exists.
-  - Server and browser clients exist in `src/lib/supabase/`.
-  - No secret key is committed. The service role key is not used anywhere in the app.
+  - Supabase CLI installed as a dev dependency. `npx supabase start` runs the local dev database in Docker. `supabase/migrations/` exists. (Design D8)
+  - Cloud project `numcheck-prod` created. The CLI is linked to it.
+  - Local URL and publishable key are in `.env.local`. `.env.example` lists the variable names without values.
+  - Server and browser clients exist in `src/lib/supabase/` and can reach the local database.
+  - No secret key is committed. The Supabase secret key is not used anywhere in the app.
 
 - [ ] **T-005 i18n setup** (S) — Design D7
   - next-intl installed. All UI text comes from `messages/en.json`.
