@@ -78,7 +78,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - Server and browser clients exist in `src/lib/supabase/` and can reach the local database.
   - No secret key is committed. The Supabase secret key is not used anywhere in the app.
 
-- [ ] **T-005 i18n setup** (S) — Design D7
+- [x] **T-005 i18n setup** (S) — Design D7
   - next-intl installed. All UI text comes from `messages/en.json`.
   - The home page shows a heading from the messages file.
 
