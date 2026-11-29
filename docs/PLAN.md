@@ -66,7 +66,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - shadcn/ui initialised with lucide icons. `Button` renders on the home page.
   - `npm run lint`, `npm run typecheck`, `npm run format` and `npm run test` exist and pass.
 
-- [ ] **T-003 CI pipeline** (S)
+- [x] **T-003 CI pipeline** (S)
   - GitHub Actions workflow runs lint, typecheck, test and build on every push and pull request.
   - A deliberately broken commit on a test branch turns the check red.
   - `main` is protected: merging requires a pull request and a green check.
