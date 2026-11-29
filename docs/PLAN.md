@@ -71,7 +71,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
   - A deliberately broken commit on a test branch turns the check red.
   - `main` is protected: merging requires a pull request and a green check.
 
-- [ ] **T-004 Supabase projects** (S)
+- [x] **T-004 Supabase projects** (S)
   - Supabase CLI installed as a dev dependency. `npx supabase start` runs the local dev database in Docker. `supabase/migrations/` exists. (Design D8)
   - Cloud project `numcheck-prod` created. The CLI is linked to it.
   - Local URL and publishable key are in `.env.local`. `.env.example` lists the variable names without values.
