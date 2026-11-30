@@ -228,13 +228,16 @@ These are plain TypeScript functions with no database or UI code inside, so they
 ### 7.1 `lib/phone.ts` – number normalization
 
 ```ts
-normalizePhone(input: string): { ok: true; e164: string } | { ok: false; error: string }
+normalizePhone(input: string): { ok: true; e164: string } | { ok: false; error: PhoneError }
+// PhoneError = 'empty' | 'not_a_number' | 'too_short' | 'too_long' | 'invalid'
 toDigits(e164: string): string        // "+94771234567" -> "94771234567" (for URLs)
-formatLocal(e164: string): string     // "+94771234567" -> "077 123 4567"
+formatLocal(e164: string): string     // "+94771234567" -> "077 123 4567"; other countries in international form
 ```
 
 - Default country `LK` when no country code is given (FR-SEARCH-02).
-- Invalid numbers return an error message (FR-SEARCH-04).
+- Uses `libphonenumber-js/max` metadata, which checks the full digit pattern of each number range. The default `min` metadata accepts numbers in ranges that do not exist, such as `099…`.
+- Input may contain only digits, spaces, `-`, `.`, `(`, `)` and a leading `+`. Anything else is `not_a_number`, so text such as `077 123 4567 ext 5` is rejected instead of being read as a number.
+- Invalid numbers return an error code, not a message (FR-SEARCH-04). The UI maps each code to a message in `messages/en.json`, so all user-facing text stays in next-intl.
 
 ### 7.2 `lib/risk.ts` – risk scoring
 
