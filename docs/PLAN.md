@@ -102,7 +102,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 - [x] **T-010 Config values** (S) — FR-RISK-08
   - `src/lib/config.ts` holds every value from Design 7.4, exported as typed constants.
 
-- [ ] **T-011 Phone normalization** (M) — FR-SEARCH-01 – 04
+- [x] **T-011 Phone normalization** (M) — FR-SEARCH-01 – 04
   - `normalizePhone`, `toDigits` and `formatLocal` in `src/lib/phone.ts` using libphonenumber-js.
   - Tests cover: `0771234567`, `077 123 4567`, `077-123-4567`, `+94771234567`, `94771234567`, a landline (`0112345678`), an international number with `+`, empty input, letters, too short, too long.
   - Invalid input returns `{ ok: false, error }`, never throws.
