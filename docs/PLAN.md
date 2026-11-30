@@ -107,7 +107,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Tests cover: `0771234567`, `077 123 4567`, `077-123-4567`, `+94771234567`, `94771234567`, a landline (`0112345678`), an international number with `+`, empty input, letters, too short, too long.
   - Invalid input returns `{ ok: false, error }`, never throws.
 
-- [ ] **T-012 Risk scoring** (M) — FR-RISK-01 – 07
+- [x] **T-012 Risk scoring** (M) — FR-RISK-01 – 07
   - `calculateRisk` in `src/lib/risk.ts` follows Design 7.2 exactly.
   - Tests cover: fewer than 3 reports → unverified; each level boundary (net exactly 1 and exactly 3); new-account weight; each age band (180, 181, 365, 366 days); spam at half weight; safe votes lowering the score; high + verified dispute → disputed; medium + verified dispute stays medium.
   - `now` is passed in, so tests do not depend on today's date.
