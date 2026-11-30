@@ -1,11 +1,11 @@
 import { createCn } from "cn/config";
 
 /**
- * Joins class names and drops conflicting Tailwind classes, so
- * `cn("px-2", "px-4")` gives `"px-4"`. Use this one, not shadcn's default:
- * it knows the custom type tokens (`text-body`, `text-caption`, …) are font
- * sizes, so `cn("text-ui", "text-on-primary")` keeps both instead of
- * dropping the size as if it were a second text color.
+ * This joins Tailwind class names and removes the ones that conflict, so
+ * `cn("px-2", "px-4")` gives `"px-4"`. Use this one and not the default from
+ * shadcn, because this one knows that the custom type tokens such as
+ * `text-body` and `text-caption` are font sizes. The default would think
+ * `text-ui` and `text-on-primary` are two text colors and drop one of them.
  */
 export const cn = createCn({
   extend: {

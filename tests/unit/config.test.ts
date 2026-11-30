@@ -18,8 +18,13 @@ import {
   SPAM_WEIGHT,
 } from "@/lib/config";
 
+/**
+ * These tests check that the risk scoring values match the design, and that
+ * Medium starts below High. If someone changes a value by accident the test
+ * fails, so every change to a weight or threshold has to be made on purpose.
+ */
 describe("risk scoring values", () => {
-  it("match design 7.4", () => {
+  it("match the design", () => {
     expect(NEW_ACCOUNT_DAYS).toBe(7);
     expect(MIN_REPORTS_FOR_RISK).toBe(3);
     expect(NEW_ACCOUNT_WEIGHT).toBe(0.5);
@@ -33,8 +38,14 @@ describe("risk scoring values", () => {
   });
 });
 
+/**
+ * These tests check the age bands: that they match the design, that they are in
+ * order from youngest to oldest, that older bands count less, and that the last
+ * band has no upper limit. The risk calculation picks the first band a report
+ * fits into, so a band out of order would give reports the wrong weight.
+ */
 describe("AGE_WEIGHTS", () => {
-  it("match design 7.4", () => {
+  it("match the design", () => {
     expect(AGE_WEIGHTS).toEqual([
       { maxDays: 180, weight: 1 },
       { maxDays: 365, weight: 0.5 },
@@ -57,8 +68,13 @@ describe("AGE_WEIGHTS", () => {
   });
 });
 
+/**
+ * These tests check the description length limits and the feed size against the
+ * design, and that the shortest allowed description is shorter than the
+ * longest.
+ */
 describe("report and feed values", () => {
-  it("match design 7.4", () => {
+  it("match the design", () => {
     expect(DESCRIPTION_MIN).toBe(10);
     expect(DESCRIPTION_MAX).toBe(500);
     expect(FEED_SIZE).toBe(20);
@@ -69,8 +85,13 @@ describe("report and feed values", () => {
   });
 });
 
+/**
+ * These tests check that the copies of the database trigger values match the
+ * design. The UI uses them in text such as "You can submit 10 reports per day",
+ * so a wrong copy would tell users a limit that the database does not apply.
+ */
 describe("display copies of database trigger values", () => {
-  it("match design 4.3", () => {
+  it("match the design", () => {
     expect(REPORT_RATE_LIMIT).toBe(10);
     expect(REPORT_RATE_WINDOW_HOURS).toBe(24);
     expect(BRIGADING_REPORTS).toBe(5);

@@ -4,50 +4,60 @@ import {
 } from "libphonenumber-js/max";
 
 /**
- * The reason a number was rejected, with an input that causes each one:
- * - `empty`: `""` or only spaces
- * - `not_a_number`: `abc`, `0771234567abc`
- * - `too_short`: `077`, `+94`
- * - `too_long`: `07712345678`
- * - `invalid`: right length but no such number, `0991234567`, `+999123456`
+ * This is the reason `normalizePhone` rejected what the user typed. It is
+ * `empty` when nothing was typed, and `not_a_number` when the text has letters
+ * or symbols, such as `abc` or `0771234567abc`. It is `too_short` for input
+ * like `077`, `too_long` for input like `07712345678`, and `invalid` when the
+ * length is right but no such number exists, such as `0991234567` or
+ * `+999123456`. The search page uses the reason to tell the user what is wrong
+ * with their input.
  */
 export type PhoneError =
   "empty" | "not_a_number" | "too_short" | "too_long" | "invalid";
 
 /**
- * `{ ok: true, e164 }` or `{ ok: false, error }`. TypeScript does not let
- * code read `e164` before checking `ok`, so a caller cannot redirect to
- * a number page with an invalid number by mistake.
+ * This is what `normalizePhone` returns: `{ ok: true, e164 }` when the input is
+ * a real number, or `{ ok: false, error }` when it is not. The `e164` field
+ * only exists when `ok` is `true`, so TypeScript stops code from reading the
+ * number before checking `ok`. This means the search page cannot send the user
+ * to a number page for an invalid number by mistake.
  */
 export type NormalizeResult =
   { ok: true; e164: string } | { ok: false; error: PhoneError };
 
 /**
- * Most people in Sri Lanka type `077…` without `+94`. With `LK` as the
- * default country, the library reads such input as a Sri Lankan number,
- * and `formatLocal` shows Sri Lankan numbers in the local form.
+ * This is the country used when the user types a number without a country code.
+ * Most people in Sri Lanka type `0771234567` instead of `+94771234567`, so a
+ * number without a country code is read as a Sri Lankan number. `formatLocal`
+ * also uses it to decide which numbers to show in the local form.
  */
 const DEFAULT_COUNTRY = "LK";
 
 /**
- * Rejects input with letters or symbols, such as `0771234567abc` or
- * `077 123 4567 ext 5`. The library alone would pull a number out of that
- * text and call it valid, and a report could then be filed against a
- * number the user never typed on its own.
+ * This lists the only characters a typed number may contain: an optional `+` at
+ * the start, then digits, spaces, brackets, dots and dashes. The whole input
+ * has to match, not just a part of it. Without this check the library would
+ * pull a number out of text such as `0771234567abc` or `077 123 4567 ext 5` and
+ * accept it, and a report could then be filed against a number the user never
+ * typed on its own.
  */
 const ALLOWED_CHARACTERS = /^\+?[\d\s().-]+$/;
 
 /**
- * `ALLOWED_CHARACTERS` passes `+`, `---` or `( )`, which hold no digit.
- * This rejects them as `not_a_number` instead of sending them to the library.
+ * This checks that the input has at least one digit. `ALLOWED_CHARACTERS` on
+ * its own accepts input such as `+`, `---` or `( )`, which contains no number
+ * at all, so this check makes sure those are rejected as `not_a_number`.
  */
 const DIGIT = /\d/;
 
 /**
- * Turns `0771234567`, `077 123 4567`, `+94771234567` and `94771234567` into
- * the same text, `+94771234567` (E.164). The `phone_numbers` table keeps
- * one row per E.164 number, so without this the reports for one number
- * would be split across one row per way of typing it.
+ * This turns any common way of typing a number into one standard form called
+ * E.164. For example, `0771234567`, `077 123 4567`, `+94771234567` and
+ * `94771234567` all become `+94771234567`. The database keeps one row per
+ * number in this form, so without this step the reports for one number would be
+ * split across a separate row for each way of typing it. It checks for empty
+ * input first, then wrong characters, then the length, and then whether the
+ * number exists, so each wrong input gets the most specific reason.
  */
 export function normalizePhone(input: string): NormalizeResult {
   const text = input.trim();
@@ -80,19 +90,22 @@ export function normalizePhone(input: string): NormalizeResult {
 }
 
 /**
- * `+94771234567` → `94771234567` for the number page URL
- * (`/number/94771234567`). A `+` in a URL query string is read as a space,
- * so a URL with only digits never needs encoding and cannot lose the `+`.
+ * This removes the `+` from a number in E.164 form, so `+94771234567` becomes
+ * `94771234567`. The number page URL uses this form, such as
+ * `/number/94771234567`, because a `+` in a URL query string is read as a
+ * space, and a URL with only digits never needs special encoding.
  */
 export function toDigits(e164: string): string {
   return e164.replace(/^\+/, "");
 }
 
 /**
- * Shows a stored E.164 number the way people read it. Sri Lankan numbers
- * get the local form (`077 123 4567`). Other countries get the
- * international form (`+44 7911 123456`), because their local form
- * (`07911 123456`) would look like a Sri Lankan number on this site.
+ * This shows a stored number the way people normally read it. A Sri Lankan
+ * number is shown in the local form, such as `077 123 4567`. A number from
+ * another country is shown in the international form, such as `+44 7911
+ * 123456`, because its local form (`07911 123456`) would look like a Sri Lankan
+ * number on this site. If the number cannot be read, it is shown unchanged so
+ * the page never breaks.
  */
 export function formatLocal(e164: string): string {
   const phone = parsePhoneNumberFromString(e164);

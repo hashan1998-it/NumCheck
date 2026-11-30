@@ -15,8 +15,9 @@ import { Button } from "@/components/ui/button";
 import { ThemeSwitch } from "./theme-switch";
 
 /**
- * `index: false` keeps search engines from listing this page, because it is
- * a temporary page for checking the design tokens, not part of the product.
+ * This gives the style guide page its title and tells search engines not to
+ * list it. The page is only used to check the design tokens and is not part of
+ * the product.
  */
 export const metadata: Metadata = {
   title: "Styleguide",
@@ -24,9 +25,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * The five risk levels with their icon, label and token classes. Written as
- * full class names, because Tailwind only generates classes it finds
- * written out in full in the source.
+ * These are the five risk levels with their icon, label, summary and color
+ * classes, so the page can show each level's badge and banner. The class names
+ * are written out in full because Tailwind only creates the classes it finds
+ * written in full in the source code.
  */
 const riskLevels = [
   {
@@ -77,7 +79,10 @@ const riskLevels = [
   },
 ] as const;
 
-/** Every type token with a sample, to check sizes in both themes. */
+/**
+ * These are all the text size tokens from the design, each with a sample text,
+ * so the sizes can be checked side by side in both themes.
+ */
 const typeScale = [
   {
     token: "display",
@@ -114,6 +119,10 @@ const typeScale = [
   },
 ] as const;
 
+/**
+ * This is one titled section of the style guide page, so every group of
+ * examples has the same heading and spacing.
+ */
 function Section({
   title,
   children,
@@ -127,8 +136,9 @@ function Section({
 }
 
 /**
- * Risk level as icon + text + color, never color alone, so people who
- * cannot tell the colors apart can still read the level.
+ * This shows a risk level as a small badge with an icon, a text label and a
+ * color. The level is never shown by color alone, so people who cannot tell the
+ * colors apart can still read it.
  */
 function RiskBadge({
   level,
@@ -145,8 +155,9 @@ function RiskBadge({
 }
 
 /**
- * Problem reports vs safe reports. `aria-label` gives screen readers the
- * full sentence, because the visible pill shows only icons and numbers.
+ * This shows how many problem reports and safe reports a number has, side by
+ * side. The visible pill only shows icons and numbers, so `aria-label` gives
+ * screen readers the full sentence.
  */
 function TallyPill({
   problems,
@@ -171,8 +182,9 @@ function TallyPill({
 }
 
 /**
- * Shows every component and token from DESIGN.md on one page, so a design
- * change can be checked in light and dark themes before real pages exist.
+ * This page shows every component and design token in both themes, so design
+ * changes can be checked before the real pages exist. It will be removed once
+ * the real pages are built.
  */
 export default function StyleguidePage() {
   const high = riskLevels[3];

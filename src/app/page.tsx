@@ -2,7 +2,10 @@ import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
 
-/** The home page. A placeholder until the search box (later tasks). */
+/**
+ * This is the home page. For now it only shows a title, a short line of text
+ * and a button, as a placeholder until the search box is built.
+ */
 export default async function Home() {
   const t = await getTranslations("Home");
 

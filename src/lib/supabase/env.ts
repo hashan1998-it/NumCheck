@@ -1,7 +1,8 @@
 /**
- * Reads the Supabase URL and publishable key, and throws with setup steps
- * if either is missing. Without this check the Supabase client would fail
- * later with an unclear network error far from the real cause.
+ * This reads the Supabase URL and publishable key from the environment
+ * variables. If either one is missing, it stops with an error that explains how
+ * to set them up. Without this check the Supabase client would fail later with
+ * an unclear network error that is hard to trace back to a missing variable.
  */
 export function getSupabaseEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
