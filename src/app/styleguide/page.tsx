@@ -14,11 +14,20 @@ import { Button } from "@/components/ui/button";
 
 import { ThemeSwitch } from "./theme-switch";
 
+/**
+ * `index: false` keeps search engines from listing this page, because it is
+ * a temporary page for checking the design tokens, not part of the product.
+ */
 export const metadata: Metadata = {
   title: "Styleguide",
   robots: { index: false },
 };
 
+/**
+ * The five risk levels with their icon, label and token classes. Written as
+ * full class names, because Tailwind only generates classes it finds
+ * written out in full in the source.
+ */
 const riskLevels = [
   {
     level: "unverified",
@@ -68,6 +77,7 @@ const riskLevels = [
   },
 ] as const;
 
+/** Every type token with a sample, to check sizes in both themes. */
 const typeScale = [
   {
     token: "display",
@@ -116,6 +126,10 @@ function Section({
   );
 }
 
+/**
+ * Risk level as icon + text + color, never color alone, so people who
+ * cannot tell the colors apart can still read the level.
+ */
 function RiskBadge({
   level,
 }: Readonly<{ level: (typeof riskLevels)[number] }>) {
@@ -130,6 +144,10 @@ function RiskBadge({
   );
 }
 
+/**
+ * Problem reports vs safe reports. `aria-label` gives screen readers the
+ * full sentence, because the visible pill shows only icons and numbers.
+ */
 function TallyPill({
   problems,
   safe,
@@ -152,6 +170,10 @@ function TallyPill({
   );
 }
 
+/**
+ * Shows every component and token from DESIGN.md on one page, so a design
+ * change can be checked in light and dark themes before real pages exist.
+ */
 export default function StyleguidePage() {
   const high = riskLevels[3];
 

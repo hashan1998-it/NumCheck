@@ -6,6 +6,11 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
+/**
+ * Fonts load through `next/font`, which serves them from this site and
+ * reserves their size before they load, so text does not jump on page load.
+ * Only the weights DESIGN.md uses are loaded, to keep downloads small.
+ */
 const mulish = Mulish({
   variable: "--font-mulish",
   subsets: ["latin"],
@@ -18,6 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: "700",
 });
 
+/** The page title and description come from `messages/en.json`. */
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
@@ -26,6 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/**
+ * Wraps every page. `suppressHydrationWarning` is needed because the theme
+ * adds the `dark` class to `<html>` in the browser before React loads, which
+ * React would otherwise report as a server/browser mismatch.
+ */
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
 

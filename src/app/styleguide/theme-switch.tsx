@@ -16,6 +16,12 @@ function subscribe() {
   return () => {};
 }
 
+/**
+ * Light / Dark / System buttons for the style guide. The server does not
+ * know the chosen theme, so no button shows as active until the page has
+ * loaded in the browser (`mounted`); otherwise the server and browser HTML
+ * would differ.
+ */
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
