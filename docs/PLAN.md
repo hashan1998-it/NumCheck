@@ -99,7 +99,7 @@ Size: **S** = under 2 hours, **M** = half a day, **L** = a full day.
 
 Pure TypeScript, no database or UI. Write the tests first.
 
-- [ ] **T-010 Config values** (S) — FR-RISK-08
+- [x] **T-010 Config values** (S) — FR-RISK-08
   - `src/lib/config.ts` holds every value from Design 7.4, exported as typed constants.
 
 - [ ] **T-011 Phone normalization** (M) — FR-SEARCH-01 – 04
