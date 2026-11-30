@@ -275,6 +275,8 @@ Blocks (FR-REPORT-05):
 - Email addresses
 - Phone numbers (anything libphonenumber-js finds as a valid number)
 
+The checks run in this order (NIC, email, phone) and the first match is the reason, so a NIC is never reported as a phone number. Every phone number is blocked, including the number being reported, because the page already shows it. The filter catches common, accidental cases only: numbers written in words ("zero seven seven…") or glued to letters (`call0771234567`) get through, and are left to flags and moderators.
+
 ### 7.4 `lib/config.ts` – tunable values
 
 | Key | Value |
