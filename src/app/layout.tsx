@@ -7,9 +7,10 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
 /**
- * Fonts load through `next/font`, which serves them from this site and
- * reserves their size before they load, so text does not jump on page load.
- * Only the weights DESIGN.md uses are loaded, to keep downloads small.
+ * This loads Mulish, the font the design uses for all text, through
+ * `next/font`. `next/font` serves the font from this site and reserves its
+ * space before it loads, so the text does not jump when the font arrives. Only
+ * the two weights the design uses are loaded, to keep the download small.
  */
 const mulish = Mulish({
   variable: "--font-mulish",
@@ -17,13 +18,22 @@ const mulish = Mulish({
   weight: ["500", "700"],
 });
 
+/**
+ * This loads JetBrains Mono, the font the design uses for phone numbers, in the
+ * one weight the design needs. It is loaded the same way as Mulish, so numbers
+ * do not jump either.
+ */
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: "700",
 });
 
-/** The page title and description come from `messages/en.json`. */
+/**
+ * This sets the page title and description that browsers and search engines
+ * show. The text comes from `messages/en.json`, so all text in the app stays in
+ * one place.
+ */
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
@@ -33,9 +43,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Wraps every page. `suppressHydrationWarning` is needed because the theme
- * adds the `dark` class to `<html>` in the browser before React loads, which
- * React would otherwise report as a server/browser mismatch.
+ * This is the outer HTML shared by every page, and it adds the fonts, the
+ * translations and the theme. `suppressHydrationWarning` is needed because the
+ * theme adds the `dark` class to `<html>` in the browser before React starts.
+ * Without it, React would warn that the HTML from the server and the HTML in
+ * the browser are different.
  */
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();

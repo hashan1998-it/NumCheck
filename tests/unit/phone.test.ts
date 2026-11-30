@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import { formatLocal, normalizePhone, toDigits } from "@/lib/phone";
 
+/**
+ * These tests check that every common way of typing a Sri Lankan number gives
+ * the same E.164 form, that landlines and numbers from other countries work,
+ * and that each kind of wrong input gets its own reason. If two ways of typing
+ * one number gave different results, its reports would be split across two
+ * number pages.
+ */
 describe("normalizePhone", () => {
   it.each([
     "0771234567",
@@ -64,12 +71,21 @@ describe("normalizePhone", () => {
   );
 });
 
+/**
+ * This test checks that the `+` is removed for the number page URL, because the
+ * URL must contain only digits.
+ */
 describe("toDigits", () => {
   it("drops the leading +", () => {
     expect(toDigits("+94771234567")).toBe("94771234567");
   });
 });
 
+/**
+ * These tests check that Sri Lankan mobile and landline numbers are shown in
+ * the local form people read, and that a number from another country is shown
+ * in the international form so it does not look like a Sri Lankan number.
+ */
 describe("formatLocal", () => {
   it("formats a Sri Lankan mobile number in the national form", () => {
     expect(formatLocal("+94771234567")).toBe("077 123 4567");

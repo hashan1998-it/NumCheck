@@ -4,11 +4,12 @@ import { cookies } from "next/headers";
 import { getSupabaseEnv } from "./env";
 
 /**
- * Supabase client for Server Components, Server Actions and route handlers.
- * It reads and writes the login session through Next.js cookies. Only
- * Server Actions and route handlers may set cookies, so in a Server
- * Component `setAll` would throw; it ignores that error so the page still
- * renders.
+ * This creates a Supabase client for code that runs on the server, such as
+ * Server Components and Server Actions. It reads and writes the user's login
+ * session through Next.js cookies, so database requests are made as the
+ * logged-in user. Only Server Actions and route handlers are allowed to set
+ * cookies, so writing a cookie from a Server Component throws an error. That
+ * error is ignored so the page still renders.
  */
 export async function createClient() {
   const { url, publishableKey } = getSupabaseEnv();

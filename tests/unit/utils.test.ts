@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { cn } from "@/lib/utils";
 
+/**
+ * These tests check that `cn` joins class names, drops empty values, keeps only
+ * the last of two conflicting Tailwind classes, and understands the custom type
+ * tokens. Every component builds its classes with `cn`, so a mistake here would
+ * break styles across the app.
+ */
 describe("cn", () => {
   it("joins class names with a single space", () => {
     expect(cn("flex", "p-4")).toBe("flex p-4");

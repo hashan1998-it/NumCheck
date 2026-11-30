@@ -6,21 +6,31 @@ import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 
+/**
+ * These are the three theme choices on the style guide page, each with its
+ * label and icon.
+ */
 const options = [
   { value: "light", label: "Light", icon: Sun },
   { value: "dark", label: "Dark", icon: Moon },
   { value: "system", label: "System", icon: Monitor },
 ] as const;
 
+/**
+ * This is an empty subscription for `useSyncExternalStore`. Nothing ever
+ * changes here, because the hook is only used to tell whether the code is
+ * running on the server or in the browser.
+ */
 function subscribe() {
   return () => {};
 }
 
 /**
- * Light / Dark / System buttons for the style guide. The server does not
- * know the chosen theme, so no button shows as active until the page has
- * loaded in the browser (`mounted`); otherwise the server and browser HTML
- * would differ.
+ * This shows Light, Dark and System buttons on the style guide page. The server
+ * does not know which theme the user chose, so no button is shown as selected
+ * until the page is running in the browser. Otherwise the HTML from the server
+ * and the HTML in the browser would be different, and React would warn about
+ * it.
  */
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
