@@ -243,8 +243,11 @@ formatLocal(e164: string): string     // "+94771234567" -> "077 123 4567"; other
 
 ```ts
 calculateRisk(reports: VisibleReport[], hasVerifiedDispute: boolean, now: Date): RiskResult
+// VisibleReport = { category: ReportCategory, reporterWasNew: boolean, createdAt: Date }
 // RiskResult = { level: 'unverified' | 'low' | 'medium' | 'high' | 'disputed', netScore: number }
 ```
+
+`VisibleReport` holds only the fields the score depends on. The query that loads reports maps `reporter_was_new` and `created_at` to it and leaves out held and removed reports. A report's age is counted in whole days (`floor`), so a report 180 days and 23 hours old is still 180 days old.
 
 Steps (SRS 3.5):
 1. If there are fewer than 3 visible reports → `unverified`.

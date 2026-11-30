@@ -7,16 +7,24 @@ import {
 } from "@/lib/risk";
 
 /**
- * A fixed "today" for every test. If the tests used the real date, a report
- * built as "10 days old" today would be in another age band in six months.
+ * This is a fixed "today" that every test counts report ages from. If the
+ * tests used the real date, a report made "10 days old" today would be in
+ * a different age band six months from now, and the tests would fail.
  */
 const NOW = new Date("2026-06-01T12:00:00Z");
-/** Milliseconds in one day, because `Date` math works in milliseconds. */
+/**
+ * This is the number of milliseconds in one day. JavaScript dates work in
+ * milliseconds, so a report 10 days old is made at `NOW` minus 10 times
+ * this value.
+ */
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Builds a report `daysOld` days before `NOW`, from an older account unless
- * `wasNew` is set, so each test shows only the fields it is about.
+ * This builds one report of the given category, made `daysOld` days before
+ * `NOW`, from an older account unless `wasNew` is true. It lets each test
+ * write only the part it is testing, such as
+ * `report("scam", { wasNew: true })`, while everything else gets a normal
+ * value.
  */
 function report(
   category: ReportCategory,
@@ -29,7 +37,11 @@ function report(
   };
 }
 
-/** `count` copies of one report, for tests that need several equal ones. */
+/**
+ * This gives `count` copies of the same report. A number needs at least 3
+ * reports to get any level other than `unverified`, so most tests need
+ * several reports at once.
+ */
 function repeat(count: number, item: VisibleReport): VisibleReport[] {
   return Array.from({ length: count }, () => item);
 }
