@@ -124,7 +124,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Running the migrations on an empty database succeeds.
   - TypeScript types are generated into `src/types/database.ts` and there is an npm script for it.
 
-- [ ] **T-021 Row-level security** (M) — Design 5.1, NFR-SEC-02
+- [x] **T-021 Row-level security** (M) — Design 5.1, NFR-SEC-02
   - RLS enabled on every table. Admin checks go through a `security definer` `is_admin()` function.
   - A signed-out request can read only visible reports and phone numbers, and can only insert disputes.
   - A signed-in user cannot insert a report with another user's id, cannot change `status`, `hold_reason` or `reporter_was_new`, and cannot read held reports of others.
