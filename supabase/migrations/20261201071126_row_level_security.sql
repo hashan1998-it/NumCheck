@@ -276,3 +276,75 @@ to authenticated
 with check (
   admin_id = (select auth.uid()) and (select public.is_admin())
 );
+
+-- This view lists the public responses that verified number owners have
+-- posted, showing only the number and the response text. A response appears
+-- only after an admin publishes it and only while the dispute is verified or
+-- upheld, so text from an unverified claimant never reaches a number page.
+-- The view runs with its owner's rights, which lets visitors read these two
+-- columns even though they cannot read the disputes table at all; the
+-- contact email and the verification code stay hidden because the view does
+-- not include them. Supabase's checker warns about views like this, and here
+-- that behaviour is exactly what is wanted.
+create view public.public_owner_responses as
+select number_id, owner_response
+from public.disputes
+where response_published
+  and status in ('verified', 'upheld')
+  and owner_response is not null;
+
+-- These statements make the view read-only for visitors and users. A simple
+-- view over one table can also accept inserts and updates, and because this
+-- one runs with its owner's rights, Supabase's default privileges would
+-- otherwise let anyone write into the disputes table through it.
+revoke all on public.public_owner_responses from anon, authenticated;
+grant select on public.public_owner_responses to anon, authenticated;
+
+-- This function lets an admin approve a held or flagged report by making it
+-- visible again, or take it down by marking it removed. Approving also clears
+-- the hold reason, because the report is no longer held, while removing keeps
+-- it so the review history shows why the report was held. It exists because
+-- admins and normal users share the same database role, so giving that role
+-- the right to change status would also let every user put their own held
+-- report back on the page; instead nobody can change status directly, and
+-- this function checks that the caller is an admin before it does.
+create function public.set_report_status(report_id uuid, new_status text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Only admins can change a report''s status'
+      using errcode = '42501';
+  end if;
+
+  if new_status not in ('visible', 'removed') then
+    raise exception 'A report can only be made visible or removed'
+      using errcode = '22023';
+  end if;
+
+  update public.reports
+  set
+    status = new_status,
+    hold_reason = case
+      when new_status = 'visible' then null
+      else hold_reason
+    end
+  where id = report_id;
+
+  if not found then
+    raise exception 'Report not found' using errcode = 'P0002';
+  end if;
+end;
+$$;
+
+-- These statements let only signed-in users call the function, because
+-- Postgres lets everyone run a new function by default. A signed-out visitor
+-- could never pass the admin check anyway, but there is no reason to let them
+-- try.
+revoke execute on function public.set_report_status(uuid, text)
+from public, anon;
+grant execute on function public.set_report_status(uuid, text)
+to authenticated;
