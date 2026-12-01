@@ -112,7 +112,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Tests cover: fewer than 3 reports → unverified; each level boundary (net exactly 1 and exactly 3); new-account weight; each age band (180, 181, 365, 366 days); spam at half weight; safe votes lowering the score; high + verified dispute → disputed; medium + verified dispute stays medium.
   - `now` is passed in, so tests do not depend on today's date.
 
-- [ ] **T-013 Content filter** (M) — FR-REPORT-05
+- [x] **T-013 Content filter** (M) — FR-REPORT-05
   - `checkDescription` in `src/lib/content-filter.ts` follows Design 7.3.
   - Tests cover: old NIC (`912345678V`, lowercase `v`, `X`), new NIC (12 digits), email, phone number in different formats, and normal text that must pass (prices like "Rs. 5000", dates, short numbers like "3 times").
 
