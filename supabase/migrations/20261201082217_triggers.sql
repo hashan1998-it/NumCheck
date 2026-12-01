@@ -125,3 +125,95 @@ execute function public.enforce_report_rate_limit();
 -- report in the table on each new insert.
 create index reports_user_id_created_at_idx
 on public.reports (user_id, created_at);
+
+-- This function holds reports that look like a planned attack on one number.
+-- When a report from a new account is saved and the number now has 5 or more
+-- reports from new accounts made in the last hour, every one of those reports
+-- that is still visible is set to held with the reason brigading, so they
+-- leave the public page until a moderator looks at them. Many fresh accounts
+-- reporting one number within an hour usually means one person or group is
+-- trying to brand an innocent number as a scam. Reports that are already held
+-- are counted too, so a sixth report in the same hour is held as well instead
+-- of slipping through. It first takes a lock for this number, so reports sent
+-- at the same moment are counted one after the other and none is missed. The
+-- values of 5 reports in 1 hour are copied in the app's config as
+-- BRIGADING_REPORTS and BRIGADING_WINDOW_HOURS for display text, so a change
+-- here must be made there too.
+create function public.detect_brigading()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not new.reporter_was_new then
+    return null;
+  end if;
+
+  perform pg_advisory_xact_lock(hashtextextended(new.number_id::text, 0));
+
+  if (
+    select count(*)
+    from public.reports
+    where number_id = new.number_id
+      and reporter_was_new
+      and status in ('visible', 'held')
+      and created_at > now() - interval '1 hour'
+  ) >= 5 then
+    update public.reports
+    set status = 'held', hold_reason = 'brigading'
+    where number_id = new.number_id
+      and reporter_was_new
+      and status = 'visible'
+      and created_at > now() - interval '1 hour';
+  end if;
+
+  return null;
+end;
+$$;
+
+-- This trigger runs the function above after every new report is saved, so
+-- the new report is already in the table and is counted and held together
+-- with the others.
+create trigger detect_brigading
+after insert on public.reports
+for each row
+execute function public.detect_brigading();
+
+-- This function holds a report once 3 or more users have flagged it as false
+-- or abusive, by setting a visible report to held with the reason flags. A
+-- report that several people call false should not stay public while it waits
+-- for a moderator, and three flags from three different users, which the
+-- flags table guarantees, are hard to fake. It first takes a lock for this
+-- report, so flags sent at the same moment are counted one after the other.
+-- The value of 3 flags is copied in the app's config as FLAG_HOLD_COUNT for
+-- display text, so a change here must be made there too.
+create function public.hold_flagged_report()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended(new.report_id::text, 0));
+
+  if (
+    select count(*)
+    from public.report_flags
+    where report_id = new.report_id
+  ) >= 3 then
+    update public.reports
+    set status = 'held', hold_reason = 'flags'
+    where id = new.report_id and status = 'visible';
+  end if;
+
+  return null;
+end;
+$$;
+
+-- This trigger runs the function above after every new flag is saved, so the
+-- new flag is already counted.
+create trigger hold_flagged_report
+after insert on public.report_flags
+for each row
+execute function public.hold_flagged_report();
