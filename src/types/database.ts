@@ -259,10 +259,37 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      public_owner_responses: {
+        Row: {
+          number_id: string;
+          owner_response: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          number_id?: string | null;
+          owner_response?: string | null;
+        };
+        Update: {
+          number_id?: string | null;
+          owner_response?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "disputes_number_id_fkey";
+            columns: ["number_id"];
+            isOneToOne: false;
+            referencedRelation: "phone_numbers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
-      [_ in never]: never;
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      set_report_status: {
+        Args: { new_status: string; report_id: string };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;

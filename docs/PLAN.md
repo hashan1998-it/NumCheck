@@ -118,7 +118,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 ### Phase 2 – Database (Sprint 2)
 
-- [ ] **T-020 Schema migration** (M) — Design 4.1, 4.2
+- [x] **T-020 Schema migration** (M) — Design 4.1, 4.2
   - All six tables created through a migration file with foreign keys, unique constraints and check constraints (category list, channel list, status list, description 10–500 chars).
   - `reports.user_id` is `ON DELETE SET NULL`. `report_flags` cascades when a report or user is deleted.
   - Running the migrations on an empty database succeeds.
