@@ -385,3 +385,76 @@ values
     '{"reason": "Posted an abusive report."}',
     now() - interval '29 days'
   );
+
+-- This statement adds the two sample disputes. The one on number 12 is
+-- pending, because its owner has only filled in the form, so nothing on the
+-- number page changes yet. The one on number 11 is verified, because its
+-- owner sent the admin's code back from that number, and the admin has
+-- published the owner's response; the number's high level therefore shows
+-- as disputed, with the response on its page. Dispute ids end in 4 followed
+-- by the number they are about, so the dispute on number 11 ends in 411.
+insert into public.disputes (
+  id,
+  number_id,
+  contact_email,
+  explanation,
+  owner_response,
+  response_published,
+  status,
+  verification_code,
+  verified_at,
+  created_at
+)
+values
+  (
+    '00000000-0000-4000-8000-000000000412',
+    '00000000-0000-4000-8000-000000000212',
+    'owner12@numcheck.test',
+    'This is my personal number. I sell investment courses and some people '
+      || 'did not like my follow up messages, but I never asked anyone to '
+      || 'pay to join anything.',
+    null,
+    false,
+    'pending',
+    null,
+    null,
+    now() - interval '2 days'
+  ),
+  (
+    '00000000-0000-4000-8000-000000000411',
+    '00000000-0000-4000-8000-000000000211',
+    'owner11@numcheck.test',
+    'I got this number from the network a month ago. The parcel calls must '
+      || 'have come from the person who had it before me.',
+    'I have had this number only since last month. I do not make calls '
+      || 'about parcels and I have never asked anyone for money.',
+    true,
+    'verified',
+    'NC-VERIFY-11',
+    now() - interval '3 days',
+    now() - interval '5 days'
+  );
+
+-- This statement records in the audit log that the admin verified the owner
+-- of number 11 and published their response, the same entries a real admin
+-- would leave when deciding the dispute above.
+insert into public.admin_audit_log (
+  admin_id, action, target_type, target_id, details, created_at
+)
+values
+  (
+    '00000000-0000-4000-8000-000000000001',
+    'verify_dispute',
+    'dispute',
+    '00000000-0000-4000-8000-000000000411',
+    '{"method": "Code sent back by SMS from the disputed number."}',
+    now() - interval '3 days'
+  ),
+  (
+    '00000000-0000-4000-8000-000000000001',
+    'publish_owner_response',
+    'dispute',
+    '00000000-0000-4000-8000-000000000411',
+    '{}',
+    now() - interval '3 days'
+  );
