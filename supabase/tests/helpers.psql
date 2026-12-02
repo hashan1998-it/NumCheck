@@ -1,0 +1,122 @@
+-- This file holds the helpers that every database test file includes at its
+-- start with \ir. It has the .psql extension instead of .sql, so the test
+-- runner does not treat it as a test file of its own. Everything it creates
+-- lives inside the including file's transaction and disappears with that
+-- file's rollback, so the helpers never reach a real database.
+
+-- These settings hide the notice Postgres prints when pgTAP already exists,
+-- and turn the extension on if it does not, so the test output only shows
+-- the test results.
+set local client_min_messages = warning;
+create extension if not exists pgtap with schema extensions;
+
+-- This schema keeps the helpers apart from the app's own tables and
+-- functions in public. Visitors and signed-in users get the right to call
+-- them, because a test switches to those roles and then still needs to call
+-- a helper to switch to another user.
+create schema tests;
+grant usage on schema tests to anon, authenticated;
+
+-- This function creates a test user the same way a real sign-up does, by
+-- inserting into auth.users and letting the create_profile trigger add the
+-- profile, and then sets the profile's age, role and ban flag. The age is
+-- needed because several rules depend on it, for example a user whose
+-- account is 2 days old counts as new and one that is 30 days old does not.
+-- It returns the new user's id so a test can keep it in a variable.
+create function tests.create_user(
+  account_age interval default interval '30 days',
+  is_admin boolean default false,
+  banned boolean default false
+)
+returns uuid
+language plpgsql
+as $$
+declare
+  new_id uuid := gen_random_uuid();
+begin
+  insert into auth.users (id, email)
+  values (new_id, new_id || '@example.test');
+
+  update public.profiles
+  set
+    created_at = now() - account_age,
+    role = case when is_admin then 'admin' else 'user' end,
+    is_banned = banned
+  where id = new_id;
+
+  return new_id;
+end;
+$$;
+
+-- This function adds a phone number and returns its id. Each call makes a
+-- new random Sri Lankan mobile number, so a test that needs several numbers
+-- never hits the unique rule on e164 by accident.
+create function tests.create_number()
+returns uuid
+language sql
+as $$
+  insert into public.phone_numbers (e164)
+  values ('+9477' || lpad(floor(random() * 10000000)::text, 7, '0'))
+  returning id;
+$$;
+
+-- This function adds a report directly as the database owner, which skips
+-- the policies but still runs every trigger, and returns its id. It is used
+-- to set up the situation a test needs, such as reports that are already a
+-- day old, so that the test itself can focus on the one request it checks.
+create function tests.create_report(
+  number_id uuid,
+  author_id uuid,
+  created_at timestamptz default now(),
+  category text default 'scam'
+)
+returns uuid
+language sql
+as $$
+  insert into public.reports (
+    number_id, user_id, category, channel, description, created_at
+  )
+  values (
+    number_id,
+    author_id,
+    category,
+    'call',
+    'Test report description',
+    created_at
+  )
+  returning id;
+$$;
+
+-- This function makes the rest of the transaction run as the given signed-in
+-- user, by switching to the authenticated role and setting the user id that
+-- auth.uid() returns. Policies then treat every following statement exactly
+-- like a request that this user sent through the public API.
+create function tests.act_as(user_id uuid)
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config(
+    'request.jwt.claims',
+    json_build_object('sub', user_id, 'role', 'authenticated')::text,
+    true
+  );
+  set local role authenticated;
+end;
+$$;
+
+-- This function makes the rest of the transaction run as a signed-out
+-- visitor, by switching to the anon role and clearing any user id, so the
+-- following statements are treated like requests from someone who is not
+-- logged in.
+create function tests.act_as_visitor()
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', '', true);
+  set local role anon;
+end;
+$$;
+
+grant execute on all functions in schema tests to anon, authenticated;
