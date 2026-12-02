@@ -10,6 +10,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
+import { RiskBadge } from "@/components/risk-badge";
 import { Button } from "@/components/ui/button";
 
 import { ThemeSwitch } from "./theme-switch";
@@ -35,7 +36,6 @@ const riskLevels = [
     level: "unverified",
     label: "Unverified",
     icon: CircleDashed,
-    badge: "bg-risk-unverified-surface text-risk-unverified-text",
     banner: "border-risk-unverified-solid bg-risk-unverified-surface",
     title: "text-risk-unverified-text",
     summary: "Not enough reports yet to judge this number.",
@@ -44,7 +44,6 @@ const riskLevels = [
     level: "low",
     label: "Low risk",
     icon: ShieldCheck,
-    badge: "bg-risk-low-surface text-risk-low-text",
     banner: "border-risk-low-solid bg-risk-low-surface",
     title: "text-risk-low-text",
     summary: "9 people reported this number. 8 said Safe.",
@@ -53,7 +52,6 @@ const riskLevels = [
     level: "medium",
     label: "Medium risk",
     icon: TriangleAlert,
-    badge: "bg-risk-medium-surface text-risk-medium-text",
     banner: "border-risk-medium-solid bg-risk-medium-surface",
     title: "text-risk-medium-text",
     summary: "4 people reported this number. 2 said Spam/marketing.",
@@ -62,7 +60,6 @@ const riskLevels = [
     level: "high",
     label: "High risk",
     icon: OctagonAlert,
-    badge: "bg-risk-high-surface text-risk-high-text",
     banner: "border-risk-high-solid bg-risk-high-surface",
     title: "text-risk-high-text",
     summary: "12 people reported this number. 8 said Scam.",
@@ -71,7 +68,6 @@ const riskLevels = [
     level: "disputed",
     label: "Disputed",
     icon: Scale,
-    badge: "bg-risk-disputed-surface text-risk-disputed-text",
     banner: "border-risk-disputed-solid bg-risk-disputed-surface",
     title: "text-risk-disputed-text",
     summary:
@@ -136,25 +132,6 @@ function Section({
 }
 
 /**
- * This shows a risk level as a small badge with an icon, a text label and a
- * color. The level is never shown by color alone, so people who cannot tell the
- * colors apart can still read it.
- */
-function RiskBadge({
-  level,
-}: Readonly<{ level: (typeof riskLevels)[number] }>) {
-  const Icon = level.icon;
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-ui ${level.badge}`}
-    >
-      <Icon className="size-4" aria-hidden="true" />
-      {level.label}
-    </span>
-  );
-}
-
-/**
  * This shows how many problem reports and safe reports a number has, side by
  * side. The visible pill only shows icons and numbers, so `aria-label` gives
  * screen readers the full sentence.
@@ -187,8 +164,6 @@ function TallyPill({
  * the real pages are built.
  */
 export default function StyleguidePage() {
-  const high = riskLevels[3];
-
   return (
     <main className="mx-auto flex w-full max-w-260 flex-col gap-10 px-4 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -254,7 +229,7 @@ export default function StyleguidePage() {
       <Section title="Risk badges">
         <div className="flex flex-wrap gap-3">
           {riskLevels.map((level) => (
-            <RiskBadge key={level.level} level={level} />
+            <RiskBadge key={level.level} level={level.level} />
           ))}
         </div>
       </Section>
@@ -294,7 +269,7 @@ export default function StyleguidePage() {
         >
           <span className="flex items-center justify-between gap-3">
             <span className="font-mono text-number text-ink">077 123 4567</span>
-            <RiskBadge level={high} />
+            <RiskBadge level="high" />
           </span>
           <span className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-ui text-ink-secondary">
