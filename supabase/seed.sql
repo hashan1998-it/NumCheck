@@ -140,3 +140,248 @@ set
 from seed_users as s
 join auth.users as u on u.id = s.id
 where p.id = s.id;
+
+-- This statement adds fifteen sample phone numbers, 070 000 0001 to
+-- 070 000 0015. They are written in one obvious block so that they read as
+-- made up, because this file is public and a real person's number must
+-- never be shown here as a scam number. Each id ends in 2 followed by the
+-- number's last two digits, so number 7 has an id ending in 207.
+insert into public.phone_numbers (id, e164, created_at)
+select
+  format('00000000-0000-4000-8000-%s', lpad((200 + n)::text, 12, '0'))::uuid,
+  '+94700000' || lpad(n::text, 3, '0'),
+  now() - interval '400 days'
+from generate_series(1, 15) as n;
+
+-- This table lists the sample reports by number, reporter and age, and the
+-- comment above each group says which risk level the number should get.
+-- Together the numbers cover every level: unverified with fewer than 3
+-- reports, low, medium, high, high at the exact boundary of 3, a high
+-- number with a verified dispute that shows as disputed, a medium number
+-- with a pending dispute, a number whose new account reports were held as
+-- brigading, a number with flagged reports and a number with a removed
+-- report. The age of each report is after the reporter's account was
+-- created, so the triggers mark exactly the intended reports as new. The
+-- table only exists while this file runs.
+create temp table seed_reports (
+  report_no int primary key,
+  number_no int not null,
+  user_no int not null,
+  category text not null,
+  channel text not null,
+  age interval not null,
+  description text not null
+);
+
+insert into seed_reports values
+  -- Number 1: one report, so it is unverified.
+  (1, 1, 1, 'scam', 'call', interval '3 days',
+    'Caller said my parcel was stuck at customs and asked for a fee.'),
+  -- Number 2: two reports, so it is still unverified.
+  (2, 2, 2, 'scam', 'whatsapp', interval '10 days',
+    'Message offered a part time job and then asked for a deposit.'),
+  (3, 2, 3, 'fake_bank', 'call', interval '20 days',
+    'Said they were from my bank and asked for the code sent to me.'),
+  -- Number 3: three spam reports from new accounts, 3 x 0.25 = 0.75, low.
+  (4, 3, 13, 'spam', 'sms', interval '2 days',
+    'Keeps sending loan offers every morning, never asked for them.'),
+  (5, 3, 14, 'spam', 'sms', interval '3 days',
+    'Promotional messages about a loan with no interest, very annoying.'),
+  (6, 3, 15, 'spam', 'sms', interval '2 days',
+    'Got the same loan advertisement three times in one day.'),
+  -- Number 4: three scam reports over a year old, 3 x 0.25 = 0.75, low.
+  (7, 4, 1, 'scam', 'call', interval '400 days',
+    'Asked me to pay to release a prize I never entered for.'),
+  (8, 4, 2, 'scam', 'call', interval '390 days',
+    'Pretended to be a relative in trouble and asked for money.'),
+  (9, 4, 3, 'scam', 'call', interval '380 days',
+    'Asked for card details to cancel an order I never made.'),
+  -- Number 5: two scam and two safe reports, net 0, low.
+  (10, 5, 4, 'scam', 'call', interval '15 days',
+    'Rang late at night and demanded money for a fake fine.'),
+  (11, 5, 5, 'scam', 'sms', interval '16 days',
+    'Text claimed my electricity would be cut unless I paid today.'),
+  (12, 5, 6, 'safe', 'call', interval '14 days',
+    'This is the delivery company I ordered from, they were real.'),
+  (13, 5, 7, 'safe', 'call', interval '12 days',
+    'Real courier, they called to confirm my address and came on time.'),
+  -- Number 6: three problem reports and one safe report, 3 - 1 = 2, medium.
+  (14, 6, 8, 'scam', 'call', interval '30 days',
+    'Asked me to buy gift cards to settle a tax payment.'),
+  (15, 6, 9, 'scam', 'whatsapp', interval '25 days',
+    'Sent a link to claim a refund that asked for my bank login.'),
+  (16, 6, 10, 'lottery', 'sms', interval '20 days',
+    'Said I won a car in a lucky draw and must pay the transport fee.'),
+  (17, 6, 11, 'safe', 'call', interval '10 days',
+    'They are a real insurance agent, I checked with the company.'),
+  -- Number 7: four spam reports, 4 x 0.5 = 2, medium.
+  (18, 7, 1, 'spam', 'sms', interval '50 days',
+    'Daily messages about property for sale, cannot stop them.'),
+  (19, 7, 2, 'spam', 'call', interval '45 days',
+    'Recorded voice selling land plots, calls during work hours.'),
+  (20, 7, 3, 'spam', 'sms', interval '42 days',
+    'Advertising messages about apartments, replied stop but no change.'),
+  (21, 7, 4, 'spam', 'call', interval '40 days',
+    'Sales call about housing projects, very pushy salesperson.'),
+  -- Number 8: two reports 200 days old count 0.5 each and two recent ones
+  -- count 1 each, 0.5 + 0.5 + 1 + 1 = 3, exactly the boundary of high.
+  (22, 8, 5, 'scam', 'call', interval '200 days',
+    'Claimed to be from the telephone company and asked for my PIN.'),
+  (23, 8, 6, 'scam', 'call', interval '200 days',
+    'Said my SIM would be blocked unless I shared the code I received.'),
+  (24, 8, 7, 'scam', 'call', interval '8 days',
+    'Same telephone company story, wanted the code from my messages.'),
+  (25, 8, 8, 'scam', 'sms', interval '6 days',
+    'Text warned my number would be closed and asked me to call back.'),
+  -- Number 9: five recent fake bank reports, 5, high.
+  (26, 9, 1, 'fake_bank', 'call', interval '9 days',
+    'Said there was a suspicious payment and asked for my card number.'),
+  (27, 9, 2, 'fake_bank', 'call', interval '8 days',
+    'Claimed to be the bank fraud team and asked for my online password.'),
+  (28, 9, 3, 'fake_bank', 'call', interval '7 days',
+    'Knew my name and asked me to read out the code the bank sent.'),
+  (29, 9, 9, 'fake_bank', 'sms', interval '6 days',
+    'Message said my account was locked with a link to a fake bank site.'),
+  (30, 9, 10, 'fake_bank', 'call', interval '5 days',
+    'Asked to move my savings to a safe account to protect it.'),
+  -- Number 10: six recent problem reports of different kinds, 6, high.
+  (31, 10, 4, 'lottery', 'sms', interval '11 days',
+    'Told me I won a lottery and must pay a processing fee first.'),
+  (32, 10, 5, 'lottery', 'call', interval '10 days',
+    'Prize winner call, asked for a payment to send the prize.'),
+  (33, 10, 6, 'harassment', 'call', interval '9 days',
+    'Shouted at me and called again many times after I hung up.'),
+  (34, 10, 7, 'scam', 'whatsapp', interval '8 days',
+    'Asked for a small loan, pretending to be a friend with a new phone.'),
+  (35, 10, 11, 'harassment', 'sms', interval '7 days',
+    'Threatening messages after I refused to pay for the prize.'),
+  (36, 10, 12, 'lottery', 'call', interval '6 days',
+    'Again the lottery story, this time they said it was the last chance.'),
+  -- Number 11: four recent scam reports, 4, high, and a verified dispute
+  -- added below makes it show as disputed.
+  (37, 11, 8, 'scam', 'call', interval '20 days',
+    'Asked for payment to unlock a parcel, said it was from abroad.'),
+  (38, 11, 9, 'scam', 'call', interval '18 days',
+    'Parcel story again, they wanted a bank transfer before delivery.'),
+  (39, 11, 10, 'scam', 'sms', interval '16 days',
+    'Text about a held parcel with a payment link.'),
+  (40, 11, 11, 'scam', 'call', interval '15 days',
+    'Said customs needed a fee, the caller was rude when I asked questions.'),
+  -- Number 12: two scam and one spam report, 1 + 1 + 0.5 = 2.5, medium,
+  -- with a pending dispute added below that does not change the level.
+  (41, 12, 12, 'scam', 'call', interval '14 days',
+    'Offered to double my money in a week through an investment.'),
+  (42, 12, 1, 'scam', 'whatsapp', interval '12 days',
+    'Investment scheme, asked me to bring friends and pay to join.'),
+  (43, 12, 2, 'spam', 'sms', interval '11 days',
+    'Messages advertising an investment club, sent every few days.'),
+  -- Number 13: one report from an older account, then five reports from new
+  -- accounts within the last hour. The brigading trigger holds the five, so
+  -- only one report is visible and the number is unverified.
+  (44, 13, 3, 'scam', 'call', interval '2 days',
+    'Asked for my bank details to send a refund I was not owed.'),
+  (45, 13, 13, 'scam', 'call', interval '50 minutes',
+    'This number is a scam, everyone should block it right now.'),
+  (46, 13, 14, 'scam', 'call', interval '40 minutes',
+    'Scam number, do not answer, they will take your money.'),
+  (47, 13, 15, 'scam', 'call', interval '30 minutes',
+    'Total fraud, this number cheated many people I know.'),
+  (48, 13, 16, 'scam', 'call', interval '20 minutes',
+    'Warning to all, this is a scammer, report and block it.'),
+  (49, 13, 17, 'scam', 'call', interval '10 minutes',
+    'Scammer number, please everyone report it as well.'),
+  -- Number 14: four recent scam reports, 4, high. Three users flag the
+  -- fourth report, which holds it, and two users flag the first report,
+  -- which stays visible. The three visible reports still give 3, high.
+  (50, 14, 6, 'scam', 'call', interval '9 days',
+    'Asked for a fee to reconnect my water supply.'),
+  (51, 14, 7, 'scam', 'call', interval '8 days',
+    'Water board story, wanted payment by a money transfer app.'),
+  (52, 14, 8, 'scam', 'sms', interval '7 days',
+    'Text about an unpaid water bill with a strange payment link.'),
+  (53, 14, 12, 'scam', 'call', interval '6 days',
+    'The owner of this number is a cheat and a liar, everyone knows.'),
+  -- Number 15: one abusive report that the admin removed, plus two spam
+  -- reports and one safe report that stay, 0.5 + 0.5 - 1 = 0, low.
+  (54, 15, 20, 'harassment', 'call', interval '30 days',
+    'This person is a fool and everyone in the village hates them.'),
+  (55, 15, 11, 'spam', 'sms', interval '20 days',
+    'Messages about a clothing sale, too many of them.'),
+  (56, 15, 12, 'spam', 'sms', interval '18 days',
+    'Shop advertisements every weekend, not dangerous but annoying.'),
+  (57, 15, 1, 'safe', 'call', interval '10 days',
+    'This is a real clothing shop, I have bought from them.');
+
+-- This statement saves the sample reports in order of age, oldest first, so
+-- the triggers see them in the same order they would have arrived in real
+-- life. Each report id ends in 3 followed by the report's number in the
+-- list above, so report 45 has an id ending in 345.
+insert into public.reports (
+  id, number_id, user_id, category, channel, description, created_at
+)
+select
+  format('00000000-0000-4000-8000-%s', lpad((300 + report_no)::text, 12, '0'))
+    ::uuid,
+  format('00000000-0000-4000-8000-%s', lpad((200 + number_no)::text, 12, '0'))
+    ::uuid,
+  format('00000000-0000-4000-8000-%s', lpad((100 + user_no)::text, 12, '0'))
+    ::uuid,
+  category,
+  channel,
+  description,
+  now() - age
+from seed_reports
+order by age desc, report_no;
+
+-- This statement adds the flags on number 14. Three users flag report 53,
+-- whose text attacks the owner instead of describing a call, so the flag
+-- trigger holds it, and two users flag report 50, which stays visible with
+-- two flags so that the admin queue also shows a flagged report that is
+-- not held yet.
+insert into public.report_flags (report_id, user_id, created_at)
+select
+  format('00000000-0000-4000-8000-%s', lpad((300 + report_no)::text, 12, '0'))
+    ::uuid,
+  format('00000000-0000-4000-8000-%s', lpad((100 + user_no)::text, 12, '0'))
+    ::uuid,
+  now() - age
+from (
+  values
+    (53, 1, interval '5 days'),
+    (53, 2, interval '4 days'),
+    (53, 3, interval '3 days'),
+    (50, 4, interval '8 days'),
+    (50, 5, interval '7 days')
+) as flags (report_no, user_no, age);
+
+-- This statement marks report 54, which only insults the owner, as removed
+-- by the admin. The report stays in the table for the record but is never
+-- shown, as a removed report would be after a real admin decision.
+update public.reports
+set status = 'removed'
+where id = '00000000-0000-4000-8000-000000000354';
+
+-- This statement records the admin's two decisions in the audit log:
+-- banning user 20, who wrote the abusive report, and removing that report.
+-- Every admin action is written to this log, so the sample data includes
+-- the entries a real admin's actions would have left.
+insert into public.admin_audit_log (
+  admin_id, action, target_type, target_id, details, created_at
+)
+values
+  (
+    '00000000-0000-4000-8000-000000000001',
+    'remove_report',
+    'report',
+    '00000000-0000-4000-8000-000000000354',
+    '{"reason": "The report insults the owner instead of describing a call."}',
+    now() - interval '29 days'
+  ),
+  (
+    '00000000-0000-4000-8000-000000000001',
+    'ban_user',
+    'profile',
+    '00000000-0000-4000-8000-000000000120',
+    '{"reason": "Posted an abusive report."}',
+    now() - interval '29 days'
+  );
