@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import {
-  Check,
-  CircleDashed,
-  Flag,
-  OctagonAlert,
-  Phone,
-  Scale,
-  ShieldCheck,
-  TriangleAlert,
-} from "lucide-react";
+import { Flag, Phone } from "lucide-react";
 
 import { RiskBadge } from "@/components/risk-badge";
+import { RiskBanner, type TopCategory } from "@/components/risk-banner";
+import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
+import type { RiskLevel } from "@/lib/risk";
 
 import { ThemeSwitch } from "./theme-switch";
 
@@ -26,54 +20,29 @@ export const metadata: Metadata = {
 };
 
 /**
- * These are the five risk levels with their icon, label, summary and color
- * classes, so the page can show each level's badge and banner. The class names
- * are written out in full because Tailwind only creates the classes it finds
- * written in full in the source code.
+ * These are sample banners for all five risk levels, with report counts that
+ * fit each level, so every banner can be checked in both themes. The counts
+ * are made up and only need to look realistic.
  */
-const riskLevels = [
-  {
-    level: "unverified",
-    label: "Unverified",
-    icon: CircleDashed,
-    banner: "border-risk-unverified-solid bg-risk-unverified-surface",
-    title: "text-risk-unverified-text",
-    summary: "Not enough reports yet to judge this number.",
-  },
-  {
-    level: "low",
-    label: "Low risk",
-    icon: ShieldCheck,
-    banner: "border-risk-low-solid bg-risk-low-surface",
-    title: "text-risk-low-text",
-    summary: "9 people reported this number. 8 said Safe.",
-  },
+const bannerExamples: readonly {
+  level: RiskLevel;
+  reportCount: number;
+  topCategory?: TopCategory;
+}[] = [
+  { level: "unverified", reportCount: 2 },
+  { level: "low", reportCount: 9, topCategory: { category: "safe", count: 8 } },
   {
     level: "medium",
-    label: "Medium risk",
-    icon: TriangleAlert,
-    banner: "border-risk-medium-solid bg-risk-medium-surface",
-    title: "text-risk-medium-text",
-    summary: "4 people reported this number. 2 said Spam/marketing.",
+    reportCount: 4,
+    topCategory: { category: "spam", count: 2 },
   },
   {
     level: "high",
-    label: "High risk",
-    icon: OctagonAlert,
-    banner: "border-risk-high-solid bg-risk-high-surface",
-    title: "text-risk-high-text",
-    summary: "12 people reported this number. 8 said Scam.",
+    reportCount: 12,
+    topCategory: { category: "scam", count: 8 },
   },
-  {
-    level: "disputed",
-    label: "Disputed",
-    icon: Scale,
-    banner: "border-risk-disputed-solid bg-risk-disputed-surface",
-    title: "text-risk-disputed-text",
-    summary:
-      "The owner of this number has disputed these reports. An admin is reviewing them.",
-  },
-] as const;
+  { level: "disputed", reportCount: 12 },
+];
 
 /**
  * These are all the text size tokens from the design, each with a sample text,
@@ -128,33 +97,6 @@ function Section({
       <h2 className="text-heading text-ink">{title}</h2>
       {children}
     </section>
-  );
-}
-
-/**
- * This shows how many problem reports and safe reports a number has, side by
- * side. The visible pill only shows icons and numbers, so `aria-label` gives
- * screen readers the full sentence.
- */
-function TallyPill({
-  problems,
-  safe,
-}: Readonly<{ problems: number; safe: number }>) {
-  return (
-    <span
-      className="inline-flex items-center rounded-full border border-hairline bg-surface text-ui"
-      aria-label={`${problems} problem reports, ${safe} safe reports`}
-    >
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-high-text">
-        <TriangleAlert className="size-4" aria-hidden="true" />
-        {problems}
-      </span>
-      <span className="h-4 w-px bg-hairline" aria-hidden="true" />
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-low-text">
-        <Check className="size-4" aria-hidden="true" />
-        {safe}
-      </span>
-    </span>
   );
 }
 
@@ -228,31 +170,17 @@ export default function StyleguidePage() {
 
       <Section title="Risk badges">
         <div className="flex flex-wrap gap-3">
-          {riskLevels.map((level) => (
-            <RiskBadge key={level.level} level={level.level} />
+          {bannerExamples.map(({ level }) => (
+            <RiskBadge key={level} level={level} />
           ))}
         </div>
       </Section>
 
       <Section title="Risk banners">
         <div className="flex flex-col gap-3">
-          {riskLevels.map((level) => {
-            const Icon = level.icon;
-            return (
-              <div
-                key={level.level}
-                className={`flex flex-col gap-1 rounded-lg border-l-4 p-4 ${level.banner}`}
-              >
-                <p
-                  className={`flex items-center gap-2 text-heading-lg ${level.title}`}
-                >
-                  <Icon className="size-6" aria-hidden="true" />
-                  {level.label}
-                </p>
-                <p className="text-body text-ink">{level.summary}</p>
-              </div>
-            );
-          })}
+          {bannerExamples.map((example) => (
+            <RiskBanner key={example.level} {...example} />
+          ))}
         </div>
       </Section>
 

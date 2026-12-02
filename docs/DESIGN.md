@@ -290,7 +290,7 @@ The source system used `#6b6d70` for secondary text. It is darkened to `#5f6266`
 
 ### 2.3 Risk levels
 
-Each level has three tokens: `surface` (badge / banner fill), `text` (label on that fill) and `solid` (icon, banner accent border, chart mark).
+Each level has three tokens: `surface` (badge / banner fill), `text` (label on that fill) and `solid` (icon, chart mark).
 
 | Level | Icon (lucide) | Label | Light surface / text | Dark surface / text | Solid (L / D) |
 |---|---|---|---|---|---|
@@ -421,7 +421,7 @@ Rules:
 
 ### 7.4 Risk banner (number page)
 
-- Card with the level's `surface` fill, 4px left border in `solid`.
+- Card with the level's `surface` fill and no border. The fill, icon and label already show the level; a colored left border on a rounded card would repeat it and reads as a generic template.
 - Line 1 (`heading-lg`, level `text` color): icon + "High risk".
 - Line 2 (`body`, ink): neutral summary, e.g. "12 people reported this number. 8 said Scam."
 - Unverified: "Not enough reports yet to judge this number."
@@ -482,7 +482,7 @@ Safe            █░░░░░░░░░░░░░░  1
 
 ### 7.9 Owner response card
 
-- Violet `risk-disputed-surface` fill with a 4px `risk-disputed-solid` left border.
+- Violet `risk-disputed-surface` fill, no border, for the same reason as the risk banner.
 - Title: `scale` icon + "Response from the number's owner" in `ui`.
 - Text in `body`, ink.
 - Shown above the report list.

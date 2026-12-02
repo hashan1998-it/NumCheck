@@ -35,31 +35,31 @@ export const RISK_STYLES: Record<RiskLevel, RiskStyle> = {
   unverified: {
     icon: CircleDashed,
     badge: "bg-risk-unverified-surface text-risk-unverified-text",
-    banner: "border-risk-unverified-solid bg-risk-unverified-surface",
+    banner: "bg-risk-unverified-surface",
     title: "text-risk-unverified-text",
   },
   low: {
     icon: ShieldCheck,
     badge: "bg-risk-low-surface text-risk-low-text",
-    banner: "border-risk-low-solid bg-risk-low-surface",
+    banner: "bg-risk-low-surface",
     title: "text-risk-low-text",
   },
   medium: {
     icon: TriangleAlert,
     badge: "bg-risk-medium-surface text-risk-medium-text",
-    banner: "border-risk-medium-solid bg-risk-medium-surface",
+    banner: "bg-risk-medium-surface",
     title: "text-risk-medium-text",
   },
   high: {
     icon: OctagonAlert,
     badge: "bg-risk-high-surface text-risk-high-text",
-    banner: "border-risk-high-solid bg-risk-high-surface",
+    banner: "bg-risk-high-surface",
     title: "text-risk-high-text",
   },
   disputed: {
     icon: Scale,
     badge: "bg-risk-disputed-surface text-risk-disputed-text",
-    banner: "border-risk-disputed-solid bg-risk-disputed-surface",
+    banner: "bg-risk-disputed-surface",
     title: "text-risk-disputed-text",
   },
 };
