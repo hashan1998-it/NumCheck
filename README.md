@@ -20,6 +20,33 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database tests
+
+The database rules (constraints, row-level security and triggers) are tested with [pgTAP](https://pgtap.org) test files in `supabase/tests/database/`. Each file runs inside a transaction that is rolled back at the end, so the tests never change your local data.
+
+Start the local database (Docker must be running), then run the tests:
+
+```bash
+npm run db:start
+npm run test:db
+```
+
+The tests cover:
+
+- one report per user per number, and the limit of 10 reports in 24 hours
+- `reporter_was_new` being set by the database from the account's age
+- profile creation on sign-up and `updated_at` on edit
+- the brigading hold (5 reports from new accounts in an hour) and the flag hold (3 flags)
+- row-level security for visitors, users, banned users and admins, including the public owner response view
+
+They do not cover what happens when two requests arrive at the same moment (the locks in the rate limit, brigading and flag triggers), because pgTAP runs on a single connection.
+
+CI runs the same tests in the `db` job on every pull request.
+
+> Never run `supabase test db --remote`. The tests create users and reports while they run, so they belong on the local database only.
+
+After changing a migration, run `npm run db:reset` to rebuild the local database and `npm run db:types` to regenerate `src/types/database.ts`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
