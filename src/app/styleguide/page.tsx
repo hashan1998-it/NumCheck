@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Flag, Phone } from "lucide-react";
 
+import { NumberCard } from "@/components/number-card";
 import { RiskBadge } from "@/components/risk-badge";
 import { RiskBanner, type TopCategory } from "@/components/risk-banner";
 import { TallyPill } from "@/components/tally-pill";
@@ -43,6 +44,14 @@ const bannerExamples: readonly {
   },
   { level: "disputed", reportCount: 12 },
 ];
+
+/**
+ * This is a fixed moment used as the current time for the sample number
+ * card. A fixed time keeps the page the same on every visit and lets it be
+ * built ahead of time, which reading the real clock on the server would
+ * prevent.
+ */
+const SAMPLE_NOW = new Date("2026-12-01T10:00:00Z");
 
 /**
  * These are all the text size tokens from the design, each with a sample text,
@@ -191,27 +200,22 @@ export default function StyleguidePage() {
       </Section>
 
       <Section title="Number card">
-        <a
-          href="#"
-          className="flex w-full max-w-140 flex-col gap-2 rounded-lg border border-hairline bg-surface p-4 transition-colors duration-fast ease-standard hover:border-hairline-strong"
-        >
-          <span className="flex items-center justify-between gap-3">
-            <span className="font-mono text-number text-ink">077 123 4567</span>
-            <RiskBadge level="high" />
-          </span>
-          <span className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-ui text-ink-secondary">
-              Fake bank call · Call
-            </span>
-            <TallyPill problems={11} safe={2} />
-          </span>
-          <span className="truncate text-body text-ink">
-            &ldquo;Said my bank account was locked and asked for the OTP.&rdquo;
-          </span>
-          <span className="self-end rounded-md bg-canvas px-2 py-0.5 text-caption text-ink-secondary">
-            5 min ago
-          </span>
-        </a>
+        <div className="w-full max-w-140">
+          <NumberCard
+            e164="+94700000009"
+            level="high"
+            problems={11}
+            safe={2}
+            latest={{
+              category: "fake_bank",
+              channel: "call",
+              description:
+                "Said my bank account was locked and asked for the code the bank sent.",
+              createdAt: new Date(SAMPLE_NOW.getTime() - 5 * 60 * 1000),
+            }}
+            now={SAMPLE_NOW}
+          />
+        </div>
       </Section>
 
       <Section title="Type scale">

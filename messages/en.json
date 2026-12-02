@@ -31,5 +31,10 @@
   },
   "TallyPill": {
     "label": "{problems, plural, one {# problem report} other {# problem reports}}, {safe, plural, one {# safe report} other {# safe reports}}"
+  },
+  "Channel": {
+    "call": "Call",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
   }
 }
