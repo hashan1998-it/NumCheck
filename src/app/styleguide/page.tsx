@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { Flag, Phone } from "lucide-react";
 
 import { NumberCard } from "@/components/number-card";
+import { PhoneNumber } from "@/components/phone-number";
 import { RiskBadge } from "@/components/risk-badge";
 import { RiskBanner, type TopCategory } from "@/components/risk-banner";
 import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
 import type { RiskLevel } from "@/lib/risk";
-
-import { ThemeSwitch } from "./theme-switch";
 
 /**
  * This gives the style guide page its title and tells search engines not to
@@ -54,8 +53,9 @@ const bannerExamples: readonly {
 const SAMPLE_NOW = new Date("2026-12-01T10:00:00Z");
 
 /**
- * These are all the text size tokens from the design, each with a sample text,
- * so the sizes can be checked side by side in both themes.
+ * These are the text size tokens for normal text, each with a sample text, so
+ * the sizes can be checked side by side in both themes. The two number sizes
+ * are shown separately with the real phone number component.
  */
 const typeScale = [
   {
@@ -80,17 +80,7 @@ const typeScale = [
     sample: "Said my bank account was locked and asked for the OTP.",
   },
   { token: "ui", className: "text-ui", sample: "Report this number" },
-  { token: "caption", className: "text-caption", sample: "5 min ago" },
-  {
-    token: "number-xl",
-    className: "font-mono text-number-xl",
-    sample: "077 123 4567",
-  },
-  {
-    token: "number",
-    className: "font-mono text-number",
-    sample: "077 123 4567",
-  },
+  { token: "caption", className: "text-caption", sample: "5 minutes ago" },
 ] as const;
 
 /**
@@ -110,21 +100,20 @@ function Section({
 }
 
 /**
- * This page shows every component and design token in both themes, so design
- * changes can be checked before the real pages exist. It will be removed once
- * the real pages are built.
+ * This page shows every shared component and design token in one place, so a
+ * design change can be checked in both themes with the theme button in the
+ * nav bar. It is only needed until the home feed and the number page show
+ * all of these components with real data, and it is removed then.
  */
 export default function StyleguidePage() {
   return (
     <main className="mx-auto flex w-full max-w-260 flex-col gap-10 px-4 py-10">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-heading-lg text-ink">Styleguide</h1>
-          <p className="text-body text-ink-secondary">
-            Temporary page for checking DESIGN.md tokens. Removed in T-030.
-          </p>
-        </div>
-        <ThemeSwitch />
+      <header className="flex flex-col gap-1">
+        <h1 className="text-heading-lg text-ink">Styleguide</h1>
+        <p className="text-body text-ink-secondary">
+          Temporary page for checking the components and DESIGN.md tokens. Use
+          the theme button in the nav bar to switch themes. Removed in T-033.
+        </p>
       </header>
 
       <Section title="Buttons">
@@ -215,6 +204,13 @@ export default function StyleguidePage() {
             }}
             now={SAMPLE_NOW}
           />
+        </div>
+      </Section>
+
+      <Section title="Phone numbers">
+        <div className="flex flex-col gap-2 rounded-lg border border-hairline bg-surface p-4">
+          <PhoneNumber e164="+94700000001" size="number-xl" />
+          <PhoneNumber e164="+94700000001" />
         </div>
       </Section>
 
