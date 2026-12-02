@@ -135,7 +135,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - `create_profile`, `enforce_report_rate_limit`, `detect_brigading`, `hold_flagged_report` and `set_updated_at` exist.
   - `reporter_was_new` is set by the database at insert time, not by the client.
 
-- [ ] **T-023 Database tests** (M) — Design 11
+- [x] **T-023 Database tests** (M) — Design 11
   - SQL test scripts prove: 11th report in 24h is rejected; second report by the same user on the same number is rejected; 5 reports from new accounts in an hour are held; 3 flags hold a report; RLS rules from T-021.
   - The tests can be run with one command and are documented in the README.
 

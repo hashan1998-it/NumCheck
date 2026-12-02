@@ -10,6 +10,21 @@
 set local client_min_messages = warning;
 create extension if not exists pgtap with schema extensions;
 
+-- These statements empty the app's tables and the Supabase Auth users, so
+-- every test file starts from an empty database even when the local
+-- database holds the seed data. The tests count rows, for example that a
+-- visitor sees exactly one visible report, and seeded rows would make those
+-- counts wrong. The rollback at the end of the file brings all the data
+-- back.
+truncate
+  public.admin_audit_log,
+  public.report_flags,
+  public.disputes,
+  public.reports,
+  public.phone_numbers,
+  public.profiles;
+delete from auth.users;
+
 -- This schema keeps the helpers apart from the app's own tables and
 -- functions in public. Visitors and signed-in users get the right to call
 -- them, because a test switches to those roles and then still needs to call
