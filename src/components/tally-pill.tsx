@@ -30,7 +30,7 @@ export function TallyPill({
         className,
       )}
     >
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-high-text">
+      <span className="flex items-center gap-2 px-3 py-1 text-risk-high-text">
         <TriangleAlert
           className="size-4"
           strokeWidth={1.5}
@@ -39,7 +39,7 @@ export function TallyPill({
         {problems}
       </span>
       <span className="h-4 w-px bg-hairline" aria-hidden="true" />
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-low-text">
+      <span className="flex items-center gap-2 px-3 py-1 text-risk-low-text">
         <Check className="size-4" strokeWidth={1.5} aria-hidden="true" />
         {safe}
       </span>

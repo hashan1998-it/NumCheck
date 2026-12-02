@@ -21,7 +21,7 @@ export function RiskBadge({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 rounded-full px-2.5 py-1 text-ui",
+        "inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1 text-ui",
         badge,
         className,
       )}
