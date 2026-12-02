@@ -36,5 +36,18 @@
     "call": "Call",
     "sms": "SMS",
     "whatsapp": "WhatsApp"
+  },
+  "SiteHeader": {
+    "home": "NumCheck home",
+    "signIn": "Sign in",
+    "darkTheme": "Dark theme"
+  },
+  "SiteFooter": {
+    "label": "Site information",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "guidelines": "Reporting guidelines",
+    "contact": "Contact",
+    "disclaimer": "Reports are user opinions. NumCheck does not verify them."
   }
 }
