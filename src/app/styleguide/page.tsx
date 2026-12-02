@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import {
-  Check,
-  CircleDashed,
-  Flag,
-  OctagonAlert,
-  Phone,
-  Scale,
-  ShieldCheck,
-  TriangleAlert,
-} from "lucide-react";
+import { Flag, Phone } from "lucide-react";
 
+import { NumberCard } from "@/components/number-card";
+import { PhoneNumber } from "@/components/phone-number";
+import { RiskBadge } from "@/components/risk-badge";
+import { RiskBanner, type TopCategory } from "@/components/risk-banner";
+import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
-
-import { ThemeSwitch } from "./theme-switch";
+import type { RiskLevel } from "@/lib/risk";
 
 /**
  * This gives the style guide page its title and tells search engines not to
@@ -25,63 +20,42 @@ export const metadata: Metadata = {
 };
 
 /**
- * These are the five risk levels with their icon, label, summary and color
- * classes, so the page can show each level's badge and banner. The class names
- * are written out in full because Tailwind only creates the classes it finds
- * written in full in the source code.
+ * These are sample banners for all five risk levels, with report counts that
+ * fit each level, so every banner can be checked in both themes. The counts
+ * are made up and only need to look realistic.
  */
-const riskLevels = [
-  {
-    level: "unverified",
-    label: "Unverified",
-    icon: CircleDashed,
-    badge: "bg-risk-unverified-surface text-risk-unverified-text",
-    banner: "border-risk-unverified-solid bg-risk-unverified-surface",
-    title: "text-risk-unverified-text",
-    summary: "Not enough reports yet to judge this number.",
-  },
-  {
-    level: "low",
-    label: "Low risk",
-    icon: ShieldCheck,
-    badge: "bg-risk-low-surface text-risk-low-text",
-    banner: "border-risk-low-solid bg-risk-low-surface",
-    title: "text-risk-low-text",
-    summary: "9 people reported this number. 8 said Safe.",
-  },
+const bannerExamples: readonly {
+  level: RiskLevel;
+  reportCount: number;
+  topCategory?: TopCategory;
+}[] = [
+  { level: "unverified", reportCount: 2 },
+  { level: "low", reportCount: 9, topCategory: { category: "safe", count: 8 } },
   {
     level: "medium",
-    label: "Medium risk",
-    icon: TriangleAlert,
-    badge: "bg-risk-medium-surface text-risk-medium-text",
-    banner: "border-risk-medium-solid bg-risk-medium-surface",
-    title: "text-risk-medium-text",
-    summary: "4 people reported this number. 2 said Spam/marketing.",
+    reportCount: 4,
+    topCategory: { category: "spam", count: 2 },
   },
   {
     level: "high",
-    label: "High risk",
-    icon: OctagonAlert,
-    badge: "bg-risk-high-surface text-risk-high-text",
-    banner: "border-risk-high-solid bg-risk-high-surface",
-    title: "text-risk-high-text",
-    summary: "12 people reported this number. 8 said Scam.",
+    reportCount: 12,
+    topCategory: { category: "scam", count: 8 },
   },
-  {
-    level: "disputed",
-    label: "Disputed",
-    icon: Scale,
-    badge: "bg-risk-disputed-surface text-risk-disputed-text",
-    banner: "border-risk-disputed-solid bg-risk-disputed-surface",
-    title: "text-risk-disputed-text",
-    summary:
-      "The owner of this number has disputed these reports. An admin is reviewing them.",
-  },
-] as const;
+  { level: "disputed", reportCount: 12 },
+];
 
 /**
- * These are all the text size tokens from the design, each with a sample text,
- * so the sizes can be checked side by side in both themes.
+ * This is a fixed moment used as the current time for the sample number
+ * card. A fixed time keeps the page the same on every visit and lets it be
+ * built ahead of time, which reading the real clock on the server would
+ * prevent.
+ */
+const SAMPLE_NOW = new Date("2026-12-01T10:00:00Z");
+
+/**
+ * These are the text size tokens for normal text, each with a sample text, so
+ * the sizes can be checked side by side in both themes. The two number sizes
+ * are shown separately with the real phone number component.
  */
 const typeScale = [
   {
@@ -106,17 +80,7 @@ const typeScale = [
     sample: "Said my bank account was locked and asked for the OTP.",
   },
   { token: "ui", className: "text-ui", sample: "Report this number" },
-  { token: "caption", className: "text-caption", sample: "5 min ago" },
-  {
-    token: "number-xl",
-    className: "font-mono text-number-xl",
-    sample: "077 123 4567",
-  },
-  {
-    token: "number",
-    className: "font-mono text-number",
-    sample: "077 123 4567",
-  },
+  { token: "caption", className: "text-caption", sample: "5 minutes ago" },
 ] as const;
 
 /**
@@ -136,69 +100,20 @@ function Section({
 }
 
 /**
- * This shows a risk level as a small badge with an icon, a text label and a
- * color. The level is never shown by color alone, so people who cannot tell the
- * colors apart can still read it.
- */
-function RiskBadge({
-  level,
-}: Readonly<{ level: (typeof riskLevels)[number] }>) {
-  const Icon = level.icon;
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-ui ${level.badge}`}
-    >
-      <Icon className="size-4" aria-hidden="true" />
-      {level.label}
-    </span>
-  );
-}
-
-/**
- * This shows how many problem reports and safe reports a number has, side by
- * side. The visible pill only shows icons and numbers, so `aria-label` gives
- * screen readers the full sentence.
- */
-function TallyPill({
-  problems,
-  safe,
-}: Readonly<{ problems: number; safe: number }>) {
-  return (
-    <span
-      className="inline-flex items-center rounded-full border border-hairline bg-surface text-ui"
-      aria-label={`${problems} problem reports, ${safe} safe reports`}
-    >
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-high-text">
-        <TriangleAlert className="size-4" aria-hidden="true" />
-        {problems}
-      </span>
-      <span className="h-4 w-px bg-hairline" aria-hidden="true" />
-      <span className="flex items-center gap-1.5 px-3 py-1 text-risk-low-text">
-        <Check className="size-4" aria-hidden="true" />
-        {safe}
-      </span>
-    </span>
-  );
-}
-
-/**
- * This page shows every component and design token in both themes, so design
- * changes can be checked before the real pages exist. It will be removed once
- * the real pages are built.
+ * This page shows every shared component and design token in one place, so a
+ * design change can be checked in both themes with the theme button in the
+ * nav bar. It is only needed until the home feed and the number page show
+ * all of these components with real data, and it is removed then.
  */
 export default function StyleguidePage() {
-  const high = riskLevels[3];
-
   return (
     <main className="mx-auto flex w-full max-w-260 flex-col gap-10 px-4 py-10">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-heading-lg text-ink">Styleguide</h1>
-          <p className="text-body text-ink-secondary">
-            Temporary page for checking DESIGN.md tokens. Removed in T-030.
-          </p>
-        </div>
-        <ThemeSwitch />
+      <header className="flex flex-col gap-1">
+        <h1 className="text-heading-lg text-ink">Styleguide</h1>
+        <p className="text-body text-ink-secondary">
+          Temporary page for checking the components and DESIGN.md tokens. Use
+          the theme button in the nav bar to switch themes. Removed in T-033.
+        </p>
       </header>
 
       <Section title="Buttons">
@@ -253,31 +168,17 @@ export default function StyleguidePage() {
 
       <Section title="Risk badges">
         <div className="flex flex-wrap gap-3">
-          {riskLevels.map((level) => (
-            <RiskBadge key={level.level} level={level} />
+          {bannerExamples.map(({ level }) => (
+            <RiskBadge key={level} level={level} />
           ))}
         </div>
       </Section>
 
       <Section title="Risk banners">
         <div className="flex flex-col gap-3">
-          {riskLevels.map((level) => {
-            const Icon = level.icon;
-            return (
-              <div
-                key={level.level}
-                className={`flex flex-col gap-1 rounded-lg border-l-4 p-4 ${level.banner}`}
-              >
-                <p
-                  className={`flex items-center gap-2 text-heading-lg ${level.title}`}
-                >
-                  <Icon className="size-6" aria-hidden="true" />
-                  {level.label}
-                </p>
-                <p className="text-body text-ink">{level.summary}</p>
-              </div>
-            );
-          })}
+          {bannerExamples.map((example) => (
+            <RiskBanner key={example.level} {...example} />
+          ))}
         </div>
       </Section>
 
@@ -288,27 +189,29 @@ export default function StyleguidePage() {
       </Section>
 
       <Section title="Number card">
-        <a
-          href="#"
-          className="flex w-full max-w-140 flex-col gap-2 rounded-lg border border-hairline bg-surface p-4 transition-colors duration-fast ease-standard hover:border-hairline-strong"
-        >
-          <span className="flex items-center justify-between gap-3">
-            <span className="font-mono text-number text-ink">077 123 4567</span>
-            <RiskBadge level={high} />
-          </span>
-          <span className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-ui text-ink-secondary">
-              Fake bank call · Call
-            </span>
-            <TallyPill problems={11} safe={2} />
-          </span>
-          <span className="truncate text-body text-ink">
-            &ldquo;Said my bank account was locked and asked for the OTP.&rdquo;
-          </span>
-          <span className="self-end rounded-md bg-canvas px-2 py-0.5 text-caption text-ink-secondary">
-            5 min ago
-          </span>
-        </a>
+        <div className="w-full max-w-140">
+          <NumberCard
+            e164="+94700000009"
+            level="high"
+            problems={11}
+            safe={2}
+            latest={{
+              category: "fake_bank",
+              channel: "call",
+              description:
+                "Said my bank account was locked and asked for the code the bank sent.",
+              createdAt: new Date(SAMPLE_NOW.getTime() - 5 * 60 * 1000),
+            }}
+            now={SAMPLE_NOW}
+          />
+        </div>
+      </Section>
+
+      <Section title="Phone numbers">
+        <div className="flex flex-col gap-2 rounded-lg border border-hairline bg-surface p-4">
+          <PhoneNumber e164="+94700000001" size="number-xl" />
+          <PhoneNumber e164="+94700000001" />
+        </div>
       </Section>
 
       <Section title="Type scale">

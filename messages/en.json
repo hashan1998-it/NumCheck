@@ -7,5 +7,47 @@
     "title": "Who is calling you?",
     "lead": "Check a phone number before you call back.",
     "check": "Check a number"
+  },
+  "Risk": {
+    "unverified": "Unverified",
+    "low": "Low risk",
+    "medium": "Medium risk",
+    "high": "High risk",
+    "disputed": "Disputed"
+  },
+  "Category": {
+    "scam": "Scam",
+    "fake_bank": "Fake bank call",
+    "lottery": "Lottery/prize",
+    "harassment": "Harassment",
+    "spam": "Spam/marketing",
+    "safe": "Safe"
+  },
+  "RiskBanner": {
+    "reported": "{count, plural, one {# person reported this number.} other {# people reported this number.}}",
+    "topCategory": "{count} said {category}.",
+    "unverified": "Not enough reports yet to judge this number.",
+    "disputed": "The owner of this number has disputed these reports. An admin is reviewing them."
+  },
+  "TallyPill": {
+    "label": "{problems, plural, one {# problem report} other {# problem reports}}, {safe, plural, one {# safe report} other {# safe reports}}"
+  },
+  "Channel": {
+    "call": "Call",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  "SiteHeader": {
+    "home": "NumCheck home",
+    "signIn": "Sign in",
+    "darkTheme": "Dark theme"
+  },
+  "SiteFooter": {
+    "label": "Site information",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "guidelines": "Reporting guidelines",
+    "contact": "Contact",
+    "disclaimer": "Reports are user opinions. NumCheck does not verify them."
   }
 }

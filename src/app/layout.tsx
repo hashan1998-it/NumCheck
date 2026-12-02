@@ -4,6 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 
 /**
@@ -44,10 +46,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * This is the outer HTML shared by every page, and it adds the fonts, the
- * translations and the theme. `suppressHydrationWarning` is needed because the
- * theme adds the `dark` class to `<html>` in the browser before React starts.
- * Without it, React would warn that the HTML from the server and the HTML in
- * the browser are different.
+ * translations, the theme, and the nav bar and footer around each page's own
+ * content, so every page has the same frame. `suppressHydrationWarning` is
+ * needed because the theme adds the `dark` class to `<html>` in the browser
+ * before React starts. Without it, React would warn that the HTML from the
+ * server and the HTML in the browser are different.
  */
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
@@ -60,7 +63,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

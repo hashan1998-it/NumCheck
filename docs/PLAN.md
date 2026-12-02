@@ -139,7 +139,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - SQL test scripts prove: 11th report in 24h is rejected; second report by the same user on the same number is rejected; 5 reports from new accounts in an hour are held; 3 flags hold a report; RLS rules from T-021.
   - The tests can be run with one command and are documented in the README.
 
-- [ ] **T-024 Seed data** (S)
+- [x] **T-024 Seed data** (S)
   - `seed.sql` creates 1 admin, about 20 users (some new, some old), about 15 numbers covering every risk level, held reports, flagged reports, one pending and one verified dispute.
   - Resetting the dev database produces the same data every time.
 
