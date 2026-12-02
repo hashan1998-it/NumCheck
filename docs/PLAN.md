@@ -131,7 +131,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - A banned user cannot insert reports or flags.
   - Dispute emails and codes are not readable by non-admins. The public owner-response view exposes only `number_id` and `owner_response`.
 
-- [ ] **T-022 Triggers** (M) — Design 4.3, FR-REPORT-04, FR-ABUSE-02, FR-ABUSE-03
+- [x] **T-022 Triggers** (M) — Design 4.3, FR-REPORT-04, FR-ABUSE-02, FR-ABUSE-03
   - `create_profile`, `enforce_report_rate_limit`, `detect_brigading`, `hold_flagged_report` and `set_updated_at` exist.
   - `reporter_was_new` is set by the database at insert time, not by the client.
 
