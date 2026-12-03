@@ -1,0 +1,80 @@
+"use client";
+
+import { useActionState, useId } from "react";
+import { CircleAlert, LoaderCircle, Phone } from "lucide-react";
+import { useTranslations } from "next-intl";
+
+import { searchNumber } from "@/actions/search";
+import { Button } from "@/components/ui/button";
+
+/**
+ * This is the search box for checking a phone number. A valid number opens its
+ * number page. For anything else the box keeps the typed text and shows below
+ * it what is wrong, so the visitor can fix one digit instead of starting again.
+ * The message is linked to the input and announced when it appears, so people
+ * who use a screen reader learn about the mistake too.
+ */
+export function SearchPill() {
+  const t = useTranslations("Search");
+  const id = useId();
+  const [state, formAction, pending] = useActionState(searchNumber, {
+    error: null,
+    value: "",
+  });
+  const inputId = `${id}-input`;
+  const errorId = `${id}-error`;
+
+  return (
+    <form
+      action={formAction}
+      role="search"
+      className="flex w-full max-w-140 flex-col gap-2"
+    >
+      <div className="flex h-13 items-center gap-2 rounded-full border border-hairline-strong bg-surface pr-1 pl-4 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-ring has-[input:focus-visible]:outline-solid">
+        <Phone
+          className="size-4.5 shrink-0 text-ink-secondary"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <label htmlFor={inputId} className="sr-only">
+          {t("label")}
+        </label>
+        <input
+          id={inputId}
+          name="number"
+          type="tel"
+          autoComplete="off"
+          defaultValue={state.value}
+          placeholder={t("placeholder")}
+          aria-invalid={state.error !== null}
+          aria-describedby={state.error ? errorId : undefined}
+          className="min-w-0 flex-1 bg-transparent font-mono text-number text-ink outline-hidden placeholder:font-sans placeholder:text-body placeholder:text-ink-secondary"
+        />
+        <Button type="submit" disabled={pending}>
+          {pending && (
+            <LoaderCircle
+              className="animate-spin"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          )}
+          {pending ? t("pending") : t("submit")}
+        </Button>
+      </div>
+      {state.error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="flex items-center gap-2 px-4 text-body text-risk-high-text"
+        >
+          <CircleAlert
+            className="size-4 shrink-0"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          {t(`errors.${state.error}`)}
+        </p>
+      )}
+    </form>
+  );
+}

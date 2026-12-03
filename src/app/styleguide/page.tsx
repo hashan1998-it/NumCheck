@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Flag, Phone } from "lucide-react";
+import { Flag } from "lucide-react";
 
 import { NumberCard } from "@/components/number-card";
 import { PhoneNumber } from "@/components/phone-number";
 import { RiskBadge } from "@/components/risk-badge";
 import { RiskBanner, type TopCategory } from "@/components/risk-banner";
+import { SearchPill } from "@/components/search-pill";
 import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
 import type { RiskLevel } from "@/lib/risk";
@@ -131,25 +132,7 @@ export default function StyleguidePage() {
       </Section>
 
       <Section title="Search pill">
-        <form
-          className="flex h-13 w-full max-w-140 items-center gap-2 rounded-full border border-hairline-strong bg-surface pr-1 pl-4"
-          role="search"
-        >
-          <Phone
-            className="size-4.5 shrink-0 text-ink-secondary"
-            aria-hidden="true"
-          />
-          <label htmlFor="styleguide-search" className="sr-only">
-            Phone number
-          </label>
-          <input
-            id="styleguide-search"
-            type="tel"
-            placeholder="077 123 4567"
-            className="min-w-0 flex-1 bg-transparent font-mono text-number text-ink outline-hidden placeholder:font-sans placeholder:text-body placeholder:text-ink-secondary"
-          />
-          <Button type="button">Check</Button>
-        </form>
+        <SearchPill />
       </Section>
 
       <Section title="Text input">

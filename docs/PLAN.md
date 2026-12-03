@@ -145,7 +145,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 ### Phase 3 – Public pages (Sprint 2)
 
-- [ ] **T-030 App layout and risk badge** (M) — NFR-USE-01, NFR-ACC-01
+- [x] **T-030 App layout and risk badge** (M) — NFR-USE-01, NFR-ACC-01
   - Nav bar, footer and theme toggle as in DESIGN.md 7.12. Footer links to static pages and shows the disclaimer.
   - `RiskBadge`, `RiskBanner`, `TallyPill` and `NumberCard` components follow DESIGN.md 7.3 – 7.6.
   - Phone numbers everywhere use the monospace `number` type tokens.
@@ -161,6 +161,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Published owner response is shown above the reports.
   - Page title and meta description contain the number in local and international format.
   - An invalid number in the URL shows a 404 page.
+  - On desktop, number pages show a compact search pill in the nav bar (DESIGN.md 7.12, moved here from T-030).
 
 - [ ] **T-033 Recent reports feed** (S) — FR-FEED-01, FR-FEED-02
   - Home page shows the 20 most recent visible reports with number, category, risk badge and relative time.

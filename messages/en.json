@@ -5,8 +5,7 @@
   },
   "Home": {
     "title": "Who is calling you?",
-    "lead": "Check a phone number before you call back.",
-    "check": "Check a number"
+    "lead": "Check a phone number before you call back."
   },
   "Risk": {
     "unverified": "Unverified",
@@ -49,5 +48,18 @@
     "guidelines": "Reporting guidelines",
     "contact": "Contact",
     "disclaimer": "Reports are user opinions. NumCheck does not verify them."
+  },
+  "Search": {
+    "label": "Phone number",
+    "placeholder": "077 123 4567",
+    "submit": "Check",
+    "pending": "Checking…",
+    "errors": {
+      "empty": "Enter a phone number.",
+      "not_a_number": "Use digits only, for example 077 123 4567.",
+      "too_short": "This number is too short. Check for missing digits.",
+      "too_long": "This number is too long. Check for extra digits.",
+      "invalid": "This is not a valid phone number. Check the digits."
+    }
   }
 }
