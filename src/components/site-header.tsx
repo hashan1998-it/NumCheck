@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { AccountButton } from "@/components/account-button";
 import { HeaderSearch } from "@/components/header-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -9,10 +10,11 @@ import { Button } from "@/components/ui/button";
 /**
  * This is the nav bar at the top of every page: the NumCheck name on the left,
  * which leads back to the home page, a search box in the middle on number
- * pages, and the theme button and the sign in button on the right. It is a
- * white bar with a thin line below it, so it is separated from the gray page
- * without a shadow. The sign in button leads to the login page; once people can
- * sign in, a menu for the signed in user will take its place.
+ * pages, and the theme button and the sign in or sign out button on the right.
+ * It is a white bar with a thin line below it, so it is separated from the gray
+ * page without a shadow. Until the server knows whether the visitor is signed
+ * in, an invisible button keeps the place free, so the bar does not jump and
+ * nobody sees the wrong button first.
  */
 export function SiteHeader() {
   const t = useTranslations("SiteHeader");
@@ -32,9 +34,15 @@ export function SiteHeader() {
         </Suspense>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild variant="outline">
-            <Link href="/login">{t("signIn")}</Link>
-          </Button>
+          <Suspense
+            fallback={
+              <Button variant="outline" className="invisible">
+                {t("signIn")}
+              </Button>
+            }
+          >
+            <AccountButton />
+          </Suspense>
         </div>
       </div>
     </header>

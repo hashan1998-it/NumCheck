@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CircleAlert } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { redirect } from "next/navigation";
 
 import { signInWithGoogle } from "@/actions/auth";
-import { GoogleButton } from "@/components/google-button";
+import { SubmitButton } from "@/components/submit-button";
 import { toReturnPath } from "@/lib/return-path";
+import { isSignedIn } from "@/lib/session";
 
 /**
  * This sets the title of the login page that the browser shows, so people can
@@ -44,17 +46,23 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 /**
  * This is the form with the Google button. It passes on the page the visitor
  * came from, so they return there afterwards. If an earlier try failed it says
- * so, because otherwise they would land back here without knowing why.
+ * so, because otherwise they would land back here without knowing why. Someone
+ * who is already signed in has nothing to do here and goes straight back.
  */
 async function LoginForm({
   searchParams,
 }: Pick<PageProps<"/login">, "searchParams">) {
   const t = await getTranslations("Login");
   const { next, error } = await searchParams;
+  const returnPath = toReturnPath(next);
+
+  if (await isSignedIn()) {
+    redirect(returnPath);
+  }
 
   return (
     <form action={signInWithGoogle} className="flex flex-col gap-3">
-      <input type="hidden" name="next" value={toReturnPath(next)} />
+      <input type="hidden" name="next" value={returnPath} />
       {(error === "unavailable" || error === "unfinished") && (
         <p
           role="alert"
@@ -68,7 +76,9 @@ async function LoginForm({
           {t(`errors.${error}`)}
         </p>
       )}
-      <GoogleButton />
+      <SubmitButton pendingText={t("pending")} className="w-full">
+        {t("google")}
+      </SubmitButton>
     </form>
   );
 }

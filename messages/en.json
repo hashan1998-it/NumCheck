@@ -45,6 +45,8 @@
   "SiteHeader": {
     "home": "NumCheck home",
     "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
     "darkTheme": "Dark theme"
   },
   "SiteFooter": {
