@@ -574,12 +574,12 @@ How it is used:
 
 Libraries like MUI or Chakra are not used: they ship their own visual style, and fighting it to match this document would cost more than building on shadcn.
 
-## 10. Design Review with unslop
+## 10. Design Review
 
-Every task that changes a screen gets an unslop review before its pull request:
+Every task that changes a screen gets a design review before its pull request:
 
-1. Run `/unslop` on the changed page in Claude Code and ask for the audit first, before any edits.
-2. Fix every finding that breaks this document. If unslop suggests something that conflicts with this document, this document wins, unless the change is good enough to update the document itself.
+1. Look at the changed page at 360px wide and on desktop, in the light and dark themes.
+2. Compare it with this document, above all sections 8.4 and 11, and fix everything that breaks it.
 3. Mention the review in the pull request description.
 
 ## 11. Do's and Don'ts
@@ -592,7 +592,7 @@ Every task that changes a screen gets an unslop review before its pull request:
 - Separate cards with hairlines and the canvas gap, not shadows.
 - Check every new color pair for 4.5:1 (text) or 3:1 (marks) in both themes.
 - Use lucide icons only, at one size and stroke per context.
-- Run an unslop review on every screen before its pull request.
+- Do a design review of every screen before its pull request.
 
 ### Don't
 - Don't use red, amber, green or violet for anything other than their risk meaning.

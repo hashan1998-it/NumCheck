@@ -13,7 +13,7 @@ The backlog for NumCheck v1. Every task links to the requirements it delivers in
 2. First commit on the branch: tick the previous task in this file (`docs: mark T-0XX as done`).
 3. Build the task in small commits using Conventional Commits (`feat:`, `fix:`, `test:`, `chore:`, `docs:`).
 4. Open a pull request. The description says what changed, which requirement IDs it covers, and includes a screenshot for UI work.
-5. For any task that changes a screen: run an unslop review (DESIGN.md section 10) and fix the findings before opening the pull request.
+5. For any task that changes a screen: do a design review (DESIGN.md section 10) and fix the findings before opening the pull request.
 6. CI must be green. Review, fix the comments, then merge.
 
 Nothing goes to `main` except through a pull request.
@@ -28,7 +28,7 @@ Nothing goes to `main` except through a pull request.
 - Risk levels use icon + text + color, never color alone.
 - UI follows [DESIGN.md](DESIGN.md): tokens only, no hard-coded hex values, sizes or radii. Works in light and dark themes.
 - No emoji in the UI. Icons are lucide only.
-- Screens passed an unslop review.
+- Screens passed a design review (DESIGN.md section 10).
 - All visible text comes from `messages/en.json` (from T-005 onwards).
 - Usable with keyboard only. Form fields have labels.
 
@@ -167,6 +167,10 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Home page shows the 20 most recent visible reports with number, category, risk badge and relative time. A number with several of them appears once, with its newest report.
   - Held and removed reports never appear.
 
+- [ ] **T-034 Sidebar** (S) — DESIGN.md 4.2
+  - On desktop, the home page and number pages have a 300px sidebar with a "How NumCheck works" card and a "Reporting guidelines" card.
+  - On mobile, the cards come after the main content.
+
 ### Phase 4 – Auth and reporting (Sprint 3)
 
 - [ ] **T-040 Login** (M) — FR-AUTH-01, FR-AUTH-02
@@ -234,7 +238,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 - [ ] **T-071 Accessibility pass** (M) — NFR-ACC-01, NFR-ACC-02
   - Every page passes an axe scan with no serious or critical issues.
-  - A final unslop review of every public page finds nothing that breaks DESIGN.md.
+  - A final design review of every public page finds nothing that breaks DESIGN.md.
   - The whole report flow can be completed with the keyboard only.
 
 - [ ] **T-072 Performance pass** (M) — NFR-PERF-01, NFR-PERF-02
