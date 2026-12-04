@@ -168,8 +168,9 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Held and removed reports never appear.
 
 - [ ] **T-034 Sidebar** (S) — DESIGN.md 4.2
-  - On desktop, the home page and number pages have a 300px sidebar with a "How NumCheck works" card and a "Reporting guidelines" card.
+  - On desktop, number pages have a 300px sidebar with a "How NumCheck works" card and a "Reporting guidelines" card.
   - On mobile, the cards come after the main content.
+  - The home page has no sidebar. It has a "How NumCheck works" section after the recent reports.
 
 ### Phase 4 – Auth and reporting (Sprint 3)
 

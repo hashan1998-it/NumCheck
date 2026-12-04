@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
+import { HowItWorks } from "@/components/info-section";
 import {
   RecentReports,
   RecentReportsLoading,
@@ -14,7 +15,8 @@ import { SearchPill } from "@/components/search-pill";
  * to check that one number before they do anything else. It has a tall section
  * to itself, so the reports below do not compete with it, but the first of them
  * still shows at the bottom of the screen. The reports load on their own, so
- * the search box never waits for them.
+ * the search box never waits for them. The explanation of the risk levels comes
+ * last, so it does not push the reports down.
  */
 export default async function Home() {
   const t = await getTranslations("Home");
@@ -36,6 +38,11 @@ export default async function Home() {
           </Suspense>
         </RecentReportsError>
       </section>
+      <div className="border-t border-hairline bg-surface">
+        <div className="mx-auto w-full max-w-179 px-4 py-10">
+          <HowItWorks />
+        </div>
+      </div>
     </main>
   );
 }
