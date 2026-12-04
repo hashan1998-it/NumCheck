@@ -150,7 +150,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - `RiskBadge`, `RiskBanner`, `TallyPill` and `NumberCard` components follow DESIGN.md 7.3 – 7.6.
   - Phone numbers everywhere use the monospace `number` type tokens.
 
-- [ ] **T-031 Home search** (S) — FR-SEARCH-04, FR-SEARCH-05
+- [x] **T-031 Home search** (S) — FR-SEARCH-04, FR-SEARCH-05
   - Search box normalizes input and redirects to `/number/[digits]`.
   - Invalid input shows an inline error and keeps the typed text.
 
