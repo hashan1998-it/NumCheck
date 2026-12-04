@@ -12,16 +12,14 @@ import { Button } from "@/components/ui/button";
  * pages, and the theme button and the sign in button on the right. It is a
  * white bar with a thin line below it, so it is separated from the gray page
  * without a shadow. The sign in button leads to the login page; once people can
- * sign in, a menu for the signed in user will take its place. On phones an
- * empty row holds the place of the search box until it appears, so the page
- * does not jump down.
+ * sign in, a menu for the signed in user will take its place.
  */
 export function SiteHeader() {
   const t = useTranslations("SiteHeader");
 
   return (
     <header className="border-b border-hairline bg-surface">
-      <div className="mx-auto flex min-h-16 w-full max-w-260 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
+      <div className="mx-auto flex min-h-16 w-full max-w-260 items-center justify-between gap-4 px-4">
         <Link
           href="/"
           aria-label={t("home")}
@@ -29,9 +27,7 @@ export function SiteHeader() {
         >
           NumCheck
         </Link>
-        <Suspense
-          fallback={<div className="order-last h-12 w-full md:hidden" />}
-        >
+        <Suspense>
           <HeaderSearch />
         </Suspense>
         <div className="flex items-center gap-2">
