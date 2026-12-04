@@ -357,9 +357,9 @@ Cards pad `lg`. Cards in a list stack with an `sm` gap. Page sections are separa
 | Name | Width | Layout |
 |---|---|---|
 | Mobile | < 768px | One column, full-width cards, 16px side padding |
-| Desktop | ≥ 768px | Max width 1040px. Main column plus a 300px right sidebar |
+| Desktop | ≥ 768px | Max width 1040px. Number pages have a main column plus a 300px right sidebar |
 
-The sidebar holds a "How NumCheck works" card and a "Reporting guidelines" card. On mobile, the sidebar cards move below the main content.
+The sidebar holds a "How NumCheck works" card and a "Reporting guidelines" card. On mobile, the sidebar cards move below the main content. The home page has no sidebar: it is one centered column, with a "How NumCheck works" section after the recent reports.
 
 ### 4.3 Touch targets
 

@@ -11,7 +11,7 @@ export default function Loading() {
   const t = useTranslations("NumberPage");
 
   return (
-    <main className="mx-auto flex w-full max-w-260 flex-1 flex-col gap-6 px-4 py-6">
+    <main className="flex flex-col gap-6">
       <p role="status" className="sr-only">
         {t("loading")}
       </p>

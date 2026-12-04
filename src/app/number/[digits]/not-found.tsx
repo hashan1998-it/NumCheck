@@ -12,7 +12,7 @@ export default function NumberNotFound() {
   const t = useTranslations("NumberNotFound");
 
   return (
-    <main className="mx-auto flex w-full max-w-260 flex-1 flex-col items-start gap-4 px-4 py-6 md:justify-center md:py-10">
+    <main className="flex flex-col items-start gap-4">
       <h1 className="text-heading-lg text-ink">{t("title")}</h1>
       <p className="text-body text-ink-secondary">{t("text")}</p>
       <div className="hidden w-full md:block">
