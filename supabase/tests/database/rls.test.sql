@@ -1,6 +1,6 @@
 begin;
 \ir ../helpers.psql
-select plan(31);
+select plan(33);
 
 create temp table ids as
 select
@@ -36,6 +36,10 @@ from ids
 union all
 select number_one, 'hidden@example.test', 'This is my number',
   'Unpublished response', false, 'verified', 'CODE-2'
+from ids;
+
+insert into public.disputes (number_id, contact_email, explanation)
+select number_two, 'pending@example.test', 'This is my number too'
 from ids;
 
 grant select on ids to anon, authenticated;
@@ -293,9 +297,11 @@ select throws_ok(
   'a banned user cannot flag a report'
 );
 
--- These checks prove the public owner response view. It has only the
--- number and the response text, never the email or the code, and a
--- visitor sees only the response an admin has published.
+-- These checks prove the two public views about disputes. One has only the
+-- number and the response text and the other only the number, never the
+-- email or the code. A visitor sees only the response an admin has
+-- published, and only the number whose dispute is verified, not the one
+-- whose dispute is still pending.
 reset role;
 
 select columns_are(
@@ -305,12 +311,25 @@ select columns_are(
   'the owner response view has only number_id and owner_response'
 );
 
+select columns_are(
+  'public',
+  'public_disputed_numbers',
+  array['number_id'],
+  'the disputed numbers view has only number_id'
+);
+
 select tests.act_as_visitor();
 
 select results_eq(
   'select owner_response from public.public_owner_responses',
   $$values ('Published response'::text)$$,
   'a visitor sees only the published response'
+);
+
+select results_eq(
+  'select number_id from public.public_disputed_numbers',
+  'select number_one from ids',
+  'a visitor sees only the number with a verified dispute'
 );
 
 -- These checks prove what an admin can do. They can read every dispute
@@ -325,7 +344,7 @@ select is(
     from public.disputes
     where contact_email is not null
   ),
-  3,
+  4,
   'an admin reads every dispute with its email'
 );
 
