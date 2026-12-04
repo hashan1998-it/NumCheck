@@ -424,7 +424,7 @@ Rules:
 - Card with the level's `surface` fill and no border. The fill, icon and label already show the level; a colored left border on a rounded card would repeat it and reads as a generic template.
 - Line 1 (`heading-lg`, level `text` color): icon + "High risk".
 - Line 2 (`body`, ink): neutral summary, e.g. "12 people reported this number. 8 said Scam."
-- Unverified: "Not enough reports yet to judge this number."
+- Unverified: "There are not enough clear reports to judge this number."
 - Disputed: "The owner of this number has disputed these reports. An admin is reviewing them."
 
 ### 7.5 Tally pill (signature component)

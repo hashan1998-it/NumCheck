@@ -25,7 +25,7 @@
   "RiskBanner": {
     "reported": "{count, plural, one {# person reported this number.} other {# people reported this number.}}",
     "topCategory": "{count} said {category}.",
-    "unverified": "Not enough reports yet to judge this number.",
+    "unverified": "There are not enough clear reports to judge this number.",
     "disputed": "The owner of this number has disputed these reports. An admin is reviewing them."
   },
   "TallyPill": {

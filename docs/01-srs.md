@@ -124,7 +124,7 @@ A standalone web application. Users access it through a browser on mobile or des
 | FR-RISK-03 | Age weight shall be 1 for reports up to 180 days old, 0.5 for 181–365 days, and 0.25 for older reports. | Must |
 | FR-RISK-04 | Spam/marketing reports shall count at half weight in the negative score. | Must |
 | FR-RISK-05 | Net score = sum of negative report weights − sum of Safe vote weights. | Must |
-| FR-RISK-06 | Risk level shall be: **Unverified** if fewer than 3 visible reports; otherwise **Low 🟢** if net < 1, **Medium 🟡** if 1 ≤ net < 3, **High 🔴** if net ≥ 3. | Must |
+| FR-RISK-06 | Risk level shall be: **Unverified** if fewer than 3 visible reports; otherwise **Low 🟢** if net < 1 and at least half of the reports are Safe (**Unverified** if fewer are), **Medium 🟡** if 1 ≤ net < 3, **High 🔴** if net ≥ 3. | Must |
 | FR-RISK-07 | If a number has a verified, open dispute, High shall be shown as **Disputed ⚖️** instead. | Must |
 | FR-RISK-08 | Thresholds and weights shall be stored as configuration, not hard-coded, so they can be tuned. | Should |
 

@@ -183,14 +183,16 @@ insert into seed_reports values
     'Message offered a part time job and then asked for a deposit.'),
   (3, 2, 3, 'fake_bank', 'call', interval '20 days',
     'Said they were from my bank and asked for the code sent to me.'),
-  -- Number 3: three spam reports from new accounts, 3 x 0.25 = 0.75, low.
+  -- Number 3: three spam reports from new accounts, 3 x 0.25 = 0.75. The
+  -- score is low but nobody said safe, so it is unverified.
   (4, 3, 13, 'spam', 'sms', interval '2 days',
     'Keeps sending loan offers every morning, never asked for them.'),
   (5, 3, 14, 'spam', 'sms', interval '3 days',
     'Promotional messages about a loan with no interest, very annoying.'),
   (6, 3, 15, 'spam', 'sms', interval '2 days',
     'Got the same loan advertisement three times in one day.'),
-  -- Number 4: three scam reports over a year old, 3 x 0.25 = 0.75, low.
+  -- Number 4: three scam reports over a year old, 3 x 0.25 = 0.75. The
+  -- score is low but nobody said safe, so it is unverified.
   (7, 4, 1, 'scam', 'call', interval '400 days',
     'Asked me to pay to release a prize I never entered for.'),
   (8, 4, 2, 'scam', 'call', interval '390 days',
@@ -303,7 +305,8 @@ insert into seed_reports values
   (53, 14, 12, 'scam', 'call', interval '6 days',
     'The owner of this number is a cheat and a liar, everyone knows.'),
   -- Number 15: one abusive report that the admin removed, plus two spam
-  -- reports and one safe report that stay, 0.5 + 0.5 - 1 = 0, low.
+  -- reports and one safe report that stay, 0.5 + 0.5 - 1 = 0.
+  -- Only one of the three says safe, so it is unverified.
   (54, 15, 20, 'harassment', 'call', interval '30 days',
     'This person is a fool and everyone in the village hates them.'),
   (55, 15, 11, 'spam', 'sms', interval '20 days',

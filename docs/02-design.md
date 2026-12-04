@@ -258,7 +258,7 @@ Steps (SRS 3.5):
    - `ageWeight` = 1 (≤ 180 days), 0.5 (181–365 days), 0.25 (older).
 3. Negative score = sum of weights of `scam`, `fake_bank`, `lottery`, `harassment`, plus half the weight of `spam`.
 4. Positive score = sum of weights of `safe`.
-5. `net = negative − positive` → `low` (< 1), `medium` (1 to < 3), `high` (≥ 3).
+5. `net = negative − positive` → `low` (< 1), `medium` (1 to < 3), `high` (≥ 3). `low` becomes `unverified` when fewer than half of the reports are `safe`, so old scam reports never make a number look safe.
 6. If the level is `high` and `hasVerifiedDispute` → `disputed`.
 
 Risk is calculated **when the page is read**, not stored. Reason: age weights change every day, so a stored score would go out of date.
