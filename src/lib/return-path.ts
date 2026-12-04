@@ -27,3 +27,27 @@ export function toReturnPath(value: unknown): string {
 
   return url.pathname + url.search;
 }
+
+/**
+ * This is why someone is back on the login page without being signed in. Either
+ * sign-in could not start at all, or it started and did not finish, for example
+ * because they cancelled it at Google. The login page needs to know which one,
+ * because trying again only helps in the second case.
+ */
+export type LoginError = "unavailable" | "unfinished";
+
+/**
+ * This makes the address of the login page for someone who should come back to
+ * the given path after they sign in, with the reason if an earlier try failed.
+ * Every link to the login page is made here, so they all pass the path along in
+ * the same way.
+ */
+export function toLoginPath(returnPath: string, error?: LoginError): string {
+  const params = new URLSearchParams({ next: returnPath });
+
+  if (error) {
+    params.set("error", error);
+  }
+
+  return `/login?${params}`;
+}

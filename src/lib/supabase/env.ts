@@ -16,3 +16,16 @@ export function getSupabaseEnv() {
 
   return { url, publishableKey };
 }
+
+/**
+ * This tells whether the environment variables for Supabase are set. Preview
+ * deployments do not have them on purpose, so they can never write to the real
+ * database. Code that deals with sign-in asks this first, so a preview treats
+ * everyone as signed out instead of failing.
+ */
+export function isSupabaseConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+}
