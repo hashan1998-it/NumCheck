@@ -6,15 +6,20 @@ import { useTranslations } from "next-intl";
 
 import { searchNumber } from "@/actions/search";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
  * This is the search box for checking a phone number. A valid number opens its
  * number page. For anything else the box keeps the typed text and shows below
  * it what is wrong, so the visitor can fix one digit instead of starting again.
  * The message is linked to the input and announced when it appears, so people
- * who use a screen reader learn about the mistake too.
+ * who use a screen reader learn about the mistake too. The compact form fits in
+ * the nav bar, where the message floats over the page instead of making the bar
+ * taller.
  */
-export function SearchPill() {
+export function SearchPill({
+  compact = false,
+}: Readonly<{ compact?: boolean }>) {
   const t = useTranslations("Search");
   const id = useId();
   const [state, formAction, pending] = useActionState(searchNumber, {
@@ -28,9 +33,17 @@ export function SearchPill() {
     <form
       action={formAction}
       role="search"
-      className="flex w-full max-w-140 flex-col gap-2"
+      className={cn(
+        "relative flex w-full flex-col gap-2",
+        compact ? "max-w-80" : "max-w-140",
+      )}
     >
-      <div className="flex h-13 items-center gap-2 rounded-full border border-hairline-strong bg-surface pr-1 pl-4 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-ring has-[input:focus-visible]:outline-solid">
+      <div
+        className={cn(
+          "flex items-center gap-2 rounded-full border border-hairline-strong bg-surface pl-4 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-ring has-[input:focus-visible]:outline-solid",
+          compact ? "h-12 pr-0.5" : "h-13 pr-1",
+        )}
+      >
         <Phone
           className="size-4.5 shrink-0 text-ink-secondary"
           strokeWidth={1.5}
@@ -65,7 +78,11 @@ export function SearchPill() {
         <p
           id={errorId}
           role="alert"
-          className="flex items-center gap-2 px-4 text-body text-risk-high-text"
+          className={cn(
+            "flex items-center gap-2 px-4 text-body text-risk-high-text",
+            compact &&
+              "absolute top-full z-10 mt-2 rounded-md border border-hairline bg-surface py-2",
+          )}
         >
           <CircleAlert
             className="size-4 shrink-0"
