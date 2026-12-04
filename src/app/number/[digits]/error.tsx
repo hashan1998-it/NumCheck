@@ -16,7 +16,7 @@ export default function NumberError({
   const t = useTranslations("NumberError");
 
   return (
-    <main className="mx-auto flex w-full max-w-260 flex-1 flex-col px-4 py-6">
+    <main>
       <LoadError text={t("text")} onRetry={retry} />
     </main>
   );

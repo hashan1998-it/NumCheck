@@ -70,7 +70,7 @@ export default async function NumberPage({
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-260 flex-1 flex-col gap-6 px-4 py-6">
+    <main className="flex flex-col gap-6">
       <h1>
         <PhoneNumber e164={e164} size="number-xl" />
       </h1>

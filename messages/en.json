@@ -71,6 +71,17 @@
   "OwnerResponse": {
     "title": "Response from the number's owner"
   },
+  "Sidebar": {
+    "howTitle": "How NumCheck works",
+    "howSource": "People report numbers that called or messaged them.",
+    "howScore": "Problem reports raise the risk level. Safe reports lower it.",
+    "howUnverified": "Unverified means fewer than {count} reports, or not enough clear ones to judge.",
+    "howLow": "Low risk needs at least {count} reports, and at least half must say Safe.",
+    "guidelinesTitle": "Reporting guidelines",
+    "guidelinesDescribe": "Say what happened in the call or message.",
+    "guidelinesPrivacy": "Leave out names and other personal details.",
+    "guidelinesSafe": "If you know the caller and the number is fine, report it as Safe."
+  },
   "NumberPage": {
     "metaTitle": "{number} | NumCheck",
     "metaDescription": "Who called from {number}? See what other people reported about this number before you call back.",
