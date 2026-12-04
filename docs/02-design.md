@@ -18,7 +18,6 @@ This document describes how NumCheck v1 will be built to meet the requirements i
 | Framework | Next.js (App Router), TypeScript | Server-rendered number pages for SEO (NFR-SEO-01); frontend and backend in one project |
 | Styling | Tailwind CSS, tokens from [DESIGN.md](DESIGN.md) | Fast mobile-first UI (NFR-USE-01) |
 | Components | shadcn/ui (Radix UI) + lucide icons | Accessible primitives whose code lives in the repo, restyled to DESIGN.md (NFR-ACC-02). See DESIGN.md section 9 |
-| Design review | unslop (Claude Code plugin) | Audits every screen for machine-made UI patterns before its pull request. See DESIGN.md section 10 |
 | Database | Supabase PostgreSQL | Free tier, row-level security (NFR-SEC-02), triggers for abuse rules |
 | Auth | Supabase Auth (Google, email magic link) | FR-AUTH-01, FR-AUTH-02 with no extra service |
 | Validation | Zod | Same schema validates forms on the server (NFR-SEC-03) |

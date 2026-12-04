@@ -5,7 +5,13 @@
   },
   "Home": {
     "title": "Who is calling you?",
-    "lead": "Check a phone number before you call back."
+    "lead": "Check a phone number before you call back.",
+    "recent": "Recent reports"
+  },
+  "RecentReports": {
+    "loading": "Loading recent reports",
+    "empty": "No reports yet. To report a number, search for it first.",
+    "error": "The recent reports could not be loaded. Try again in a moment."
   },
   "Risk": {
     "unverified": "Unverified",
@@ -81,7 +87,9 @@
     "text": "Check the digits and search again."
   },
   "NumberError": {
-    "text": "The reports for this number could not be loaded. Try again in a moment.",
+    "text": "The reports for this number could not be loaded. Try again in a moment."
+  },
+  "LoadError": {
     "retry": "Try again"
   }
 }

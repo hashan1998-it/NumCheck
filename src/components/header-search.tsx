@@ -15,9 +15,10 @@ const NUMBER_PAGE = /^\/number\/[1-9]\d*(\/|$)/;
 /**
  * This shows the search box in the nav bar on number pages, so someone who has
  * looked up one number can check the next one without going back to the home
- * page. Small screens have no room for it. The box starts fresh on every page,
- * because the nav bar stays in place between pages and would otherwise keep
- * showing the error of an earlier search.
+ * page. Phones have no room for it, so there the page itself shows a search
+ * box. The box starts fresh on every page, because the nav bar stays in place
+ * between pages and would otherwise keep showing the error of an earlier
+ * search.
  */
 export function HeaderSearch() {
   const pathname = usePathname();
