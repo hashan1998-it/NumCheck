@@ -174,10 +174,10 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 ### Phase 4 – Auth and reporting (Sprint 3)
 
-- [ ] **T-040 Login** (M) — FR-AUTH-01, FR-AUTH-02
-  - Google sign-in works on dev and preview URLs.
-  - Email magic link sign-in works _(cut if late)_.
+- [ ] **T-040 Login** (M) — FR-AUTH-01
+  - Google sign-in works on the dev and production URLs. Previews have no database, so the login page there says that sign-in is not available.
   - After login the user returns to the page they came from.
+  - Signed-in users see a "Sign out" button in the nav bar instead of "Sign in".
 
 - [ ] **T-041 Route protection** (S) — FR-ADMIN-01
   - Signed-out users visiting `/number/[digits]/report` or `/account` are redirected to `/login` and come back after login.
@@ -196,7 +196,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 - [ ] **T-044 Account page** (M) — FR-AUTH-03, FR-AUTH-04
   - Lists the user's own reports with links to edit them.
-  - Sign out works.
+  - The nav bar has a user menu with "Account" and "Sign out", in place of the "Sign out" button from T-040.
   - Delete account asks for confirmation, deletes the account and keeps the reports anonymized.
 
 ### Phase 5 – Dispute and admin (Sprint 4)
@@ -226,7 +226,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 ### Phase 6 – Content and SEO (Sprint 4)
 
 - [ ] **T-060 Static pages** (M) — FR-STATIC-01, FR-STATIC-02
-  - Terms of Use, Privacy Policy (what is stored, why, how to delete, PDPA), Reporting Guidelines and Contact / takedown pages.
+  - Terms of Use, Privacy Policy (what is stored, including the Google name and photo link that Supabase keeps, why, how to delete, PDPA), Reporting Guidelines and Contact / takedown pages.
 
 - [ ] **T-061 Sitemap** (S) — NFR-SEO-02 _(cut if late)_
   - `/sitemap.xml` lists numbers with visible reports. `robots.txt` blocks `/admin` and `/account`.
@@ -263,6 +263,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 ## 4. Later (not in this plan)
 
+- Email magic link sign-in (FR-AUTH-02, moved here from T-040). It needs an email service first, because Supabase's built-in email only reaches members of the project's team
 - OTP-based automatic ownership verification for disputes
 - AI check: paste an SMS and get a scam likelihood
 - Sinhala UI (NFR-USE-02): `messages/si.json`, a language switch, Noto Sans Sinhala with a line height of at least 1.6 (DESIGN.md 3.3). Decide first whether the language comes from a cookie or the URL, because a cookie makes every page dynamic under Cache Components
