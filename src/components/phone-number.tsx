@@ -1,4 +1,4 @@
-import { formatInternational, formatLocal } from "@/lib/phone";
+import { formatLocal } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,23 +18,20 @@ const SIZE_CLASSES = {
  * digit by digit, and a monospace font lines the digits up and keeps 0 and O
  * or 1 and l clearly different. Every phone number on screen goes through
  * this component, so none of them can end up in the normal text font by
- * mistake. With `international` it shows the form with the country code, such
- * as +94 77 123 4567.
+ * mistake.
  */
 export function PhoneNumber({
   e164,
   size = "number",
-  international = false,
   className,
 }: Readonly<{
   e164: string;
   size?: keyof typeof SIZE_CLASSES;
-  international?: boolean;
   className?: string;
 }>) {
   return (
     <span className={cn("font-mono text-ink", SIZE_CLASSES[size], className)}>
-      {international ? formatInternational(e164) : formatLocal(e164)}
+      {formatLocal(e164)}
     </span>
   );
 }

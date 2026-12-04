@@ -92,7 +92,7 @@ A standalone web application. Users access it through a browser on mobile or des
 | FR-PAGE-05 | Wording shall be neutral and factual, for example "5 users reported this number as Scam", never "This person is a scammer". | Must |
 | FR-PAGE-06 | A number with no reports shall show "No reports yet" and a prompt to report it. | Must |
 | FR-PAGE-07 | If the number has a verified owner response, it shall be shown clearly above the reports. | Should |
-| FR-PAGE-08 | The page shall include a "This is my number" link to the dispute form. | Must |
+| FR-PAGE-08 | The page of a number with reports shall include a link for its owner to dispute them, which leads to the dispute form. | Must |
 
 ### 3.3 Authentication
 

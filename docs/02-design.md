@@ -384,7 +384,6 @@ The visual design system (colors, type, spacing, components) is defined in [DESI
 │ ← NumCheck                   │
 ├──────────────────────────────┤
 │ 077 123 4567                 │
-│ +94 77 123 4567              │
 │                              │
 │ ┌──────────────────────────┐ │
 │ │ ■ High risk              │ │
@@ -407,7 +406,7 @@ The visual design system (colors, type, spacing, components) is defined in [DESI
 │ ──────────────────────────── │
 │ ...                          │
 ├──────────────────────────────┤
-│ This is my number → Dispute  │
+│ Your number? Dispute reports │
 └──────────────────────────────┘
 ```
 

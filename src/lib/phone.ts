@@ -133,9 +133,9 @@ export function formatLocal(e164: string): string {
 
 /**
  * This shows a stored number with its country code, such as `+94 77 123 4567`.
- * The number page shows this form below the local one, because some people
- * search for a number the way it appears on their phone during a call. If the
- * number cannot be read, it is shown unchanged so the page never breaks.
+ * The number page has this form in its title for search engines, because some
+ * people search for a number the way it appears on their phone during a call.
+ * If the number cannot be read, it is shown unchanged so the page never breaks.
  */
 export function formatInternational(e164: string): string {
   return parsePhoneNumberFromString(e164)?.formatInternational() ?? e164;

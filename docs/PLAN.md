@@ -155,7 +155,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Invalid input shows an inline error and keeps the typed text.
 
 - [ ] **T-032 Number page** (L) — FR-PAGE-01 – 08, NFR-SEO-01, NFR-PERF-01
-  - Server-rendered page shows both number formats, risk badge, report count, category breakdown and visible reports (newest first).
+  - Server-rendered page shows the number, risk badge, report count, category breakdown and visible reports (newest first).
   - A number with no reports shows "No reports yet" and a report button.
   - Wording is neutral (FR-PAGE-05). No reporter identity anywhere in the HTML.
   - Published owner response is shown above the reports.

@@ -69,11 +69,12 @@
     "metaTitle": "{number} | NumCheck",
     "metaDescription": "Who called from {number}? See what other people reported about this number before you call back.",
     "loading": "Loading reports",
-    "empty": "No reports yet for this number. Be the first to report it.",
     "breakdown": "What people reported",
     "report": "Report this number",
     "reports": "{count, plural, one {# report} other {# reports}}",
-    "mine": "This is my number"
+    "emptyTitle": "No reports yet",
+    "emptyText": "That does not mean this number is safe. If it called you and something felt wrong, report it.",
+    "dispute": "Is this your number? Dispute these reports"
   },
   "NumberNotFound": {
     "title": "This is not a valid phone number",

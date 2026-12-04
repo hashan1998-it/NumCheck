@@ -501,7 +501,7 @@ Safe            █░░░░░░░░░░░░░░  1
 | State | Treatment |
 |---|---|
 | Loading | Static skeleton blocks in `hairline` color, same shape as the content. No pulse: nothing animates unless it is live |
-| Empty | Centered icon, short sentence in `body`, one primary action. Example: "No reports yet for this number. Be the first to report it." |
+| Empty | Centered icon, short sentence in `body`, one primary action. Example: "No reports yet. That does not mean this number is safe. If it called you and something felt wrong, report it." |
 | Error | `sidebar-card` style card with alert icon, a plain-language message and a "Try again" button |
 | Toast | Level-2 surface card, bottom center on mobile, top right on desktop, auto-hide after 5 seconds |
 
@@ -539,7 +539,7 @@ These rules keep the UI from looking generic or machine-made.
 - Placeholders are short examples, not instructions: "077 123 4567".
 - Counts always say what they count and from where: "12 reports", "8 said Scam", never a bare "12!!".
 - Neutral about people: "12 people reported this number as Scam", never "This is a scammer".
-- Numbers use one format everywhere: local format first (`077 123 4567`), international below (`+94 77 123 4567`).
+- Numbers use one format everywhere on the page: the local format (`077 123 4567`). The international format (`+94 77 123 4567`) is only in the page title and description, for search engines.
 
 ### 8.4 Never
 

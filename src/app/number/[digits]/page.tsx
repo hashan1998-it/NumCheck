@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CircleDashed } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -64,33 +64,30 @@ export default async function NumberPage({
   const now = new Date();
   const { level } = calculateRisk(reports, hasVerifiedDispute, now);
   const { problems, safe, categories } = summarizeReports(reports);
-  const isLocal = formatLocal(e164) !== formatInternational(e164);
+  const reportButton = (
+    <Button asChild>
+      <Link href={`/number/${digits}/report`}>{t("report")}</Link>
+    </Button>
+  );
 
   return (
     <main className="mx-auto flex w-full max-w-260 flex-1 flex-col gap-6 px-4 py-6">
-      <div className="flex flex-col gap-1">
-        <h1>
-          <PhoneNumber e164={e164} size="number-xl" />
-        </h1>
-        {isLocal && (
-          <p>
-            <PhoneNumber
-              e164={e164}
-              international
-              className="text-ink-secondary"
-            />
-          </p>
-        )}
-      </div>
+      <h1>
+        <PhoneNumber e164={e164} size="number-xl" />
+      </h1>
 
       {reports.length === 0 ? (
         <div className="flex flex-col items-center gap-4 rounded-lg border border-hairline bg-surface px-4 py-10 text-center">
-          <CircleDashed
+          <MessageSquare
             className="size-6 text-ink-secondary"
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          <p className="text-body text-ink">{t("empty")}</p>
+          <div className="flex max-w-100 flex-col gap-1">
+            <h2 className="text-heading text-ink">{t("emptyTitle")}</h2>
+            <p className="text-body text-ink-secondary">{t("emptyText")}</p>
+          </div>
+          {reportButton}
         </div>
       ) : (
         <>
@@ -107,12 +104,9 @@ export default async function NumberPage({
             <h2 className="text-heading text-ink">{t("breakdown")}</h2>
             <CategoryBreakdown categories={categories} />
           </section>
+          <div>{reportButton}</div>
         </>
       )}
-
-      <Button asChild className="self-start">
-        <Link href={`/number/${digits}/report`}>{t("report")}</Link>
-      </Button>
 
       {ownerResponse && <OwnerResponse text={ownerResponse} />}
 
@@ -136,12 +130,11 @@ export default async function NumberPage({
               ),
             )}
           </ul>
+          <Button asChild variant="link" className="self-start px-0">
+            <Link href={`/dispute?number=${digits}`}>{t("dispute")}</Link>
+          </Button>
         </section>
       )}
-
-      <Button asChild variant="link" className="self-start px-0">
-        <Link href={`/dispute?number=${digits}`}>{t("mine")}</Link>
-      </Button>
     </main>
   );
 }

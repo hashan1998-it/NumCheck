@@ -15,10 +15,7 @@ export default function Loading() {
       <p role="status" className="sr-only">
         {t("loading")}
       </p>
-      <div className="flex flex-col gap-2" aria-hidden="true">
-        <div className="h-8 w-56 rounded-md bg-hairline" />
-        <div className="h-5 w-40 rounded-md bg-hairline" />
-      </div>
+      <div className="h-8 w-56 rounded-md bg-hairline" aria-hidden="true" />
       <div className="h-22 rounded-lg bg-hairline" aria-hidden="true" />
       <div className="h-36 rounded-lg bg-hairline" aria-hidden="true" />
     </main>
