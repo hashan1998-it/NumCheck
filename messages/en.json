@@ -64,5 +64,23 @@
   },
   "OwnerResponse": {
     "title": "Response from the number's owner"
+  },
+  "NumberPage": {
+    "metaTitle": "{number} | NumCheck",
+    "metaDescription": "Who called from {number}? See what other people reported about this number before you call back.",
+    "loading": "Loading reports",
+    "empty": "No reports yet for this number. Be the first to report it.",
+    "breakdown": "What people reported",
+    "report": "Report this number",
+    "reports": "{count, plural, one {# report} other {# reports}}",
+    "mine": "This is my number"
+  },
+  "NumberNotFound": {
+    "title": "This is not a valid phone number",
+    "text": "Check the digits and search again."
+  },
+  "NumberError": {
+    "text": "The reports for this number could not be loaded. Try again in a moment.",
+    "retry": "Try again"
   }
 }
