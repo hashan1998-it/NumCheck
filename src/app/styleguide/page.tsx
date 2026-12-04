@@ -4,10 +4,11 @@ import { Flag } from "lucide-react";
 import { NumberCard } from "@/components/number-card";
 import { PhoneNumber } from "@/components/phone-number";
 import { RiskBadge } from "@/components/risk-badge";
-import { RiskBanner, type TopCategory } from "@/components/risk-banner";
+import { RiskBanner } from "@/components/risk-banner";
 import { SearchPill } from "@/components/search-pill";
 import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
+import type { CategoryCount } from "@/lib/report";
 import type { RiskLevel } from "@/lib/risk";
 
 /**
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 const bannerExamples: readonly {
   level: RiskLevel;
   reportCount: number;
-  topCategory?: TopCategory;
+  topCategory?: CategoryCount;
 }[] = [
   { level: "unverified", reportCount: 2 },
   { level: "low", reportCount: 9, topCategory: { category: "safe", count: 8 } },

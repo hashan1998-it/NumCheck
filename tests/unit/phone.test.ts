@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { formatLocal, normalizePhone, toDigits } from "@/lib/phone";
+import {
+  formatInternational,
+  formatLocal,
+  normalizePhone,
+  toDigits,
+} from "@/lib/phone";
 
 /**
  * These tests check that every common way of typing a Sri Lankan number gives
@@ -97,5 +102,20 @@ describe("formatLocal", () => {
 
   it("formats a number from another country in the international form", () => {
     expect(formatLocal("+447911123456")).toBe("+44 7911 123456");
+  });
+});
+
+/**
+ * These tests check the form with the country code, which the number page shows
+ * and search engines read. They also check that text which is not a number
+ * comes back unchanged instead of breaking the page.
+ */
+describe("formatInternational", () => {
+  it("formats a Sri Lankan number with its country code", () => {
+    expect(formatInternational("+94771234567")).toBe("+94 77 123 4567");
+  });
+
+  it("returns text that is not a number unchanged", () => {
+    expect(formatInternational("hello")).toBe("hello");
   });
 });

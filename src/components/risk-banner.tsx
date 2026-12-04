@@ -1,19 +1,9 @@
 import { useTranslations } from "next-intl";
 
 import { RISK_STYLES } from "@/components/risk-styles";
-import type { ReportCategory, RiskLevel } from "@/lib/risk";
+import type { CategoryCount } from "@/lib/report";
+import type { RiskLevel } from "@/lib/risk";
 import { cn } from "@/lib/utils";
-
-/**
- * This is the category that most reports about a number chose, with how many
- * reports chose it. The banner names it in its summary, for example "8 said
- * Scam", so a visitor learns what kind of problem people reported without
- * reading every report.
- */
-export type TopCategory = {
-  readonly category: ReportCategory;
-  readonly count: number;
-};
 
 /**
  * This shows a number's risk level at the top of its page as a colored card.
@@ -34,7 +24,7 @@ export function RiskBanner({
 }: Readonly<{
   level: RiskLevel;
   reportCount: number;
-  topCategory?: TopCategory;
+  topCategory?: CategoryCount;
   className?: string;
 }>) {
   const tRisk = useTranslations("Risk");
