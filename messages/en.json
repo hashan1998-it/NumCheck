@@ -102,6 +102,17 @@
   "NumberError": {
     "text": "The reports for this number could not be loaded. Try again in a moment."
   },
+  "Login": {
+    "metaTitle": "Sign in | NumCheck",
+    "title": "Sign in",
+    "text": "You only need an account to report a number. Your name and email are never shown with your reports.",
+    "google": "Continue with Google",
+    "pending": "Opening Google…",
+    "errors": {
+      "unavailable": "Sign-in is not available right now.",
+      "unfinished": "Sign-in did not finish. Try again."
+    }
+  },
   "LoadError": {
     "retry": "Try again"
   }
