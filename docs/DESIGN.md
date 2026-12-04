@@ -507,7 +507,7 @@ Safe            █░░░░░░░░░░░░░░  1
 
 ### 7.12 Navigation and footer
 
-- **Nav bar:** white with a hairline bottom border. Left: "NumCheck" wordmark in `heading`, ink. Right: theme toggle, then "Sign in" (`button-outline`) or the user menu. On number pages, a compact search pill appears in the nav on desktop.
+- **Nav bar:** white with a hairline bottom border. Left: "NumCheck" wordmark in `heading`, ink. Right: theme toggle, then "Sign in" (`button-outline`) or the user menu. On number pages, a compact search pill appears in the nav bar, in its own row on mobile.
 - **Footer:** white with a hairline top border. Links in `ink-secondary`: Terms, Privacy, Reporting guidelines, Contact. A one-line disclaimer: "Reports are user opinions. NumCheck does not verify them."
 
 ## 8. Icons, Motion and Copy

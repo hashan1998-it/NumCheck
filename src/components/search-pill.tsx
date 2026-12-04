@@ -14,8 +14,9 @@ import { cn } from "@/lib/utils";
  * it what is wrong, so the visitor can fix one digit instead of starting again.
  * The message is linked to the input and announced when it appears, so people
  * who use a screen reader learn about the mistake too. The compact form fits in
- * the nav bar, where the message floats over the page instead of making the bar
- * taller.
+ * the nav bar, where on larger screens the message floats over the page instead
+ * of making the bar taller. On phones the bar grows, because a floating message
+ * would cover the number that the page is about.
  */
 export function SearchPill({
   compact = false,
@@ -34,8 +35,8 @@ export function SearchPill({
       action={formAction}
       role="search"
       className={cn(
-        "relative flex w-full flex-col gap-2",
-        compact ? "max-w-80" : "max-w-140",
+        "relative flex w-full max-w-140 flex-col gap-2",
+        compact && "md:max-w-80",
       )}
     >
       <div
@@ -81,7 +82,7 @@ export function SearchPill({
           className={cn(
             "flex items-center gap-2 px-4 text-body text-risk-high-text",
             compact &&
-              "absolute top-full z-10 mt-2 rounded-md border border-hairline bg-surface py-2",
+              "md:absolute md:top-full md:z-10 md:mt-2 md:rounded-md md:border md:border-hairline md:bg-surface md:py-2",
           )}
         >
           <CircleAlert
