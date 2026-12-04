@@ -61,5 +61,8 @@
       "too_long": "This number is too long. Check for extra digits.",
       "invalid": "This is not a valid phone number. Check the digits."
     }
+  },
+  "OwnerResponse": {
+    "title": "Response from the number's owner"
   }
 }

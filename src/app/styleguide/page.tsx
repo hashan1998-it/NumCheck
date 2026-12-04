@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Flag } from "lucide-react";
 
+import { CategoryBreakdown } from "@/components/category-breakdown";
 import { NumberCard } from "@/components/number-card";
+import { OwnerResponse } from "@/components/owner-response";
 import { PhoneNumber } from "@/components/phone-number";
+import { ReportCard } from "@/components/report-card";
 import { RiskBadge } from "@/components/risk-badge";
 import { RiskBanner } from "@/components/risk-banner";
 import { SearchPill } from "@/components/search-pill";
@@ -170,6 +173,33 @@ export default function StyleguidePage() {
         <div>
           <TallyPill problems={11} safe={2} />
         </div>
+      </Section>
+
+      <Section title="Category breakdown">
+        <div className="rounded-lg border border-hairline bg-surface p-4">
+          <CategoryBreakdown
+            categories={[
+              { category: "scam", count: 8 },
+              { category: "fake_bank", count: 3 },
+              { category: "spam", count: 2 },
+              { category: "safe", count: 1 },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Owner response">
+        <OwnerResponse text="I have had this number only since last month. I do not make calls about parcels." />
+      </Section>
+
+      <Section title="Report card">
+        <ReportCard
+          category="fake_bank"
+          channel="call"
+          description="Said my bank account was locked and asked for the code the bank sent."
+          createdAt={new Date(SAMPLE_NOW.getTime() - 2 * 24 * 60 * 60 * 1000)}
+          now={SAMPLE_NOW}
+        />
       </Section>
 
       <Section title="Number card">
