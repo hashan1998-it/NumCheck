@@ -1,12 +1,13 @@
--- This file fills the local database with sample data after every
--- npm run db:reset, so the pages have users, numbers, reports and disputes
--- to show during development. Ids, emails, phone numbers and texts are
--- fixed, and every time is written relative to the moment of the reset, so
--- each reset gives the same accounts, the same report ages and therefore
--- the same risk levels. The data goes through the real triggers, which
--- create the profiles, mark reports from new accounts and hold reports, so
--- it looks exactly like data made by real use. This file never runs against
--- the production database.
+-- This file fills an empty database with sample data, so the pages have
+-- users, numbers, reports and disputes to show during development. CI loads
+-- it before the database tests, and the cloud database holds it until
+-- launch. Ids, emails, phone numbers and texts are fixed, and every time is
+-- written relative to the moment the file runs, so each run gives the same
+-- accounts, the same report ages and therefore the same risk levels. The
+-- data goes through the real triggers, which create the profiles, mark
+-- reports from new accounts and hold reports, so it looks exactly like data
+-- made by real use. All of it must be removed from the cloud database before
+-- launch, so that no real visitor sees made-up reports.
 
 -- This table lists the sample accounts: one admin, twelve older accounts,
 -- seven accounts younger than 7 days and one banned account. Every email

@@ -60,11 +60,13 @@ Supabase exposes the database through a public API, using a key that ships to th
 
 | Environment | Next.js | Database |
 |---|---|---|
-| Development | `npm run dev` on the developer's machine | Local Supabase, started with `npx supabase start` (runs in Docker) |
+| Development | `npm run dev` on the developer's machine | Supabase cloud project `numcheck-prod`, until launch |
 | CI | GitHub Actions | Local Supabase on the runner, for database and E2E tests |
 | Production | Vercel | Supabase cloud project `numcheck-prod` |
 
-Database schema changes are kept as SQL migration files in the repository (`supabase/migrations/`). Locally they are applied with `npx supabase db reset`, which also loads the seed data. In production they are applied with `npx supabase db push` to the linked `numcheck-prod` project, in the same order.
+Database schema changes are kept as SQL migration files in the repository (`supabase/migrations/`). CI applies them to an empty database, together with the seed data, and runs the database tests. After that they are applied to the linked `numcheck-prod` project with `npx supabase db push --remote`, in the same order.
+
+Until launch, `numcheck-prod` is also the development database and holds the sample data from `supabase/seed.sql`. The sample data is removed before launch. A migration that has been applied there is never edited: a correction is a new migration.
 
 On Vercel, only the Production environment has Supabase variables (`numcheck-prod`). Preview deployments get none until a staging database is decided, so a preview can never write to the production database.
 
@@ -474,4 +476,4 @@ num-check/
 | D5 | Save `reporter_was_new` on each report | Look up account age at read time | The weight must reflect the account's age when the report was made |
 | D6 | Manual dispute verification via code sent back from the number | SMS OTP | Free; OTP planned for v2 |
 | D7 | UI text in message files from day one, English only in v1 | Hard-coded text | Keeps every string in one place, handles plurals ("1 person" / "12 people"), and makes Sinhala in v2 a new file instead of a rewrite |
-| D8 | Development database runs locally with the Supabase CLI; only production is a cloud project | Separate `numcheck-dev` cloud project | The free plan allows 2 active projects and one is already used by another project; a local database also resets in seconds, works offline and is the same setup CI uses |
+| D8 | `numcheck-prod` is also the development database until launch | Local Supabase in Docker; separate `numcheck-dev` cloud project | Docker is not used on the developer's machine, and the free plan allows 2 active projects, one of which is already used by another project |

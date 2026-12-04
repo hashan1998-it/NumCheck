@@ -242,6 +242,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 - [ ] **T-073 Production setup** (M) — NFR-COST-01
   - Migrations applied to `numcheck-prod`. Production env variables on Vercel checked (set in T-006).
+  - Sample data removed from `numcheck-prod`: reports, flags, disputes, numbers, audit log and every `@numcheck.test` account.
   - Google OAuth configured for the production URL.
   - Admin account created in production.
 
