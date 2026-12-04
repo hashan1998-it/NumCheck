@@ -25,7 +25,7 @@
   "RiskBanner": {
     "reported": "{count, plural, one {# person reported this number.} other {# people reported this number.}}",
     "topCategory": "{count} said {category}.",
-    "unverified": "Not enough reports yet to judge this number.",
+    "unverified": "There are not enough clear reports to judge this number.",
     "disputed": "The owner of this number has disputed these reports. An admin is reviewing them."
   },
   "TallyPill": {
@@ -61,5 +61,27 @@
       "too_long": "This number is too long. Check for extra digits.",
       "invalid": "This is not a valid phone number. Check the digits."
     }
+  },
+  "OwnerResponse": {
+    "title": "Response from the number's owner"
+  },
+  "NumberPage": {
+    "metaTitle": "{number} | NumCheck",
+    "metaDescription": "Who called from {number}? See what other people reported about this number before you call back.",
+    "loading": "Loading reports",
+    "breakdown": "What people reported",
+    "report": "Report this number",
+    "reports": "{count, plural, one {# report} other {# reports}}",
+    "emptyTitle": "No reports yet",
+    "emptyText": "That does not mean this number is safe. If it called you and something felt wrong, report it.",
+    "dispute": "Is this your number? Dispute these reports"
+  },
+  "NumberNotFound": {
+    "title": "This is not a valid phone number",
+    "text": "Check the digits and search again."
+  },
+  "NumberError": {
+    "text": "The reports for this number could not be loaded. Try again in a moment.",
+    "retry": "Try again"
   }
 }

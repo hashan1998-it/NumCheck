@@ -127,10 +127,12 @@ function levelForScore(netScore: number): "low" | "medium" | "high" {
  * weight of every report, with problem reports adding and safe reports
  * subtracting. If there are fewer than 3 reports, the number is
  * `unverified` whatever the score is. Otherwise the score decides between
- * `low`, `medium` and `high`, and a `high` number with a verified dispute
- * becomes `disputed`. The current time is passed in as `now` instead of
- * being read from the clock, so the same reports always give the same
- * level and the tests do not start failing as days pass.
+ * `low`, `medium` and `high`. A `low` number stays `unverified` unless at
+ * least half of its reports say safe, because old problem reports also give
+ * a low score and must not make a number look safe. A `high` number with a
+ * verified dispute becomes `disputed`. The current time is passed in as
+ * `now` instead of being read from the clock, so the same reports always
+ * give the same level and the tests do not start failing as days pass.
  */
 export function calculateRisk(
   reports: readonly VisibleReport[],
@@ -148,6 +150,13 @@ export function calculateRisk(
   }
 
   const level = levelForScore(netScore);
+  const safeCount = reports.filter(
+    ({ category }) => category === "safe",
+  ).length;
+
+  if (level === "low" && safeCount * 2 < reports.length) {
+    return { level: "unverified", netScore };
+  }
 
   if (level === "high" && hasVerifiedDispute) {
     return { level: "disputed", netScore };

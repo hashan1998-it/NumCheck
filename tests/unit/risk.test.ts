@@ -72,7 +72,12 @@ describe("calculateRisk", () => {
 
   describe("level boundaries", () => {
     it("is low just below 1", () => {
-      const reports = repeat(3, report("spam", { wasNew: true }));
+      const reports = [
+        report("scam"),
+        report("scam", { wasNew: true }),
+        report("safe", { wasNew: true }),
+        report("safe", { daysOld: 400 }),
+      ];
       expect(calculateRisk(reports, false, NOW)).toEqual({
         level: "low",
         netScore: 0.75,
@@ -103,6 +108,32 @@ describe("calculateRisk", () => {
       expect(calculateRisk(repeat(3, report("scam")), false, NOW)).toEqual({
         level: "high",
         netScore: 3,
+      });
+    });
+  });
+
+  /**
+   * These tests check that old or weak problem reports never make a number look
+   * safe. Their score is low only because they count less, so without this rule
+   * three old scam reports would show a green Low risk.
+   */
+  describe("low risk needs safe reports", () => {
+    it("is unverified when nobody said safe", () => {
+      const reports = repeat(3, report("scam", { daysOld: 400 }));
+      expect(calculateRisk(reports, false, NOW)).toEqual({
+        level: "unverified",
+        netScore: 0.75,
+      });
+    });
+
+    it("is unverified when fewer than half said safe", () => {
+      const reports = [
+        ...repeat(3, report("scam", { daysOld: 400 })),
+        report("safe"),
+      ];
+      expect(calculateRisk(reports, false, NOW)).toEqual({
+        level: "unverified",
+        netScore: -0.25,
       });
     });
   });

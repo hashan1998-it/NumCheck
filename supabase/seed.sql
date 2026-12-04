@@ -1,12 +1,13 @@
--- This file fills the local database with sample data after every
--- npm run db:reset, so the pages have users, numbers, reports and disputes
--- to show during development. Ids, emails, phone numbers and texts are
--- fixed, and every time is written relative to the moment of the reset, so
--- each reset gives the same accounts, the same report ages and therefore
--- the same risk levels. The data goes through the real triggers, which
--- create the profiles, mark reports from new accounts and hold reports, so
--- it looks exactly like data made by real use. This file never runs against
--- the production database.
+-- This file fills an empty database with sample data, so the pages have
+-- users, numbers, reports and disputes to show during development. CI loads
+-- it before the database tests, and the cloud database holds it until
+-- launch. Ids, emails, phone numbers and texts are fixed, and every time is
+-- written relative to the moment the file runs, so each run gives the same
+-- accounts, the same report ages and therefore the same risk levels. The
+-- data goes through the real triggers, which create the profiles, mark
+-- reports from new accounts and hold reports, so it looks exactly like data
+-- made by real use. All of it must be removed from the cloud database before
+-- launch, so that no real visitor sees made-up reports.
 
 -- This table lists the sample accounts: one admin, twelve older accounts,
 -- seven accounts younger than 7 days and one banned account. Every email
@@ -182,14 +183,16 @@ insert into seed_reports values
     'Message offered a part time job and then asked for a deposit.'),
   (3, 2, 3, 'fake_bank', 'call', interval '20 days',
     'Said they were from my bank and asked for the code sent to me.'),
-  -- Number 3: three spam reports from new accounts, 3 x 0.25 = 0.75, low.
+  -- Number 3: three spam reports from new accounts, 3 x 0.25 = 0.75. The
+  -- score is low but nobody said safe, so it is unverified.
   (4, 3, 13, 'spam', 'sms', interval '2 days',
     'Keeps sending loan offers every morning, never asked for them.'),
   (5, 3, 14, 'spam', 'sms', interval '3 days',
     'Promotional messages about a loan with no interest, very annoying.'),
   (6, 3, 15, 'spam', 'sms', interval '2 days',
     'Got the same loan advertisement three times in one day.'),
-  -- Number 4: three scam reports over a year old, 3 x 0.25 = 0.75, low.
+  -- Number 4: three scam reports over a year old, 3 x 0.25 = 0.75. The
+  -- score is low but nobody said safe, so it is unverified.
   (7, 4, 1, 'scam', 'call', interval '400 days',
     'Asked me to pay to release a prize I never entered for.'),
   (8, 4, 2, 'scam', 'call', interval '390 days',
@@ -302,7 +305,8 @@ insert into seed_reports values
   (53, 14, 12, 'scam', 'call', interval '6 days',
     'The owner of this number is a cheat and a liar, everyone knows.'),
   -- Number 15: one abusive report that the admin removed, plus two spam
-  -- reports and one safe report that stay, 0.5 + 0.5 - 1 = 0, low.
+  -- reports and one safe report that stay, 0.5 + 0.5 - 1 = 0.
+  -- Only one of the three says safe, so it is unverified.
   (54, 15, 20, 'harassment', 'call', interval '30 days',
     'This person is a fool and everyone in the village hates them.'),
   (55, 15, 11, 'spam', 'sms', interval '20 days',

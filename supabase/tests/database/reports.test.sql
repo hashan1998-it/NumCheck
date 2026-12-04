@@ -183,7 +183,7 @@ select tests.act_as((select new_user from ids));
 
 update public.reports
 set description = 'Edited description text'
-where user_id = (select new_user from ids);
+where description in ('From a new account', 'Sent as old');
 
 reset role;
 

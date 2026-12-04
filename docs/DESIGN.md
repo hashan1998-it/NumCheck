@@ -423,8 +423,8 @@ Rules:
 
 - Card with the level's `surface` fill and no border. The fill, icon and label already show the level; a colored left border on a rounded card would repeat it and reads as a generic template.
 - Line 1 (`heading-lg`, level `text` color): icon + "High risk".
-- Line 2 (`body`, ink): neutral summary, e.g. "12 people reported this number. 8 said Scam."
-- Unverified: "Not enough reports yet to judge this number."
+- Line 2 (`body`, ink): neutral summary, e.g. "12 people reported this number. 8 said Scam." Medium and high name the most reported problem, low names Safe.
+- Unverified: "There are not enough clear reports to judge this number."
 - Disputed: "The owner of this number has disputed these reports. An admin is reviewing them."
 
 ### 7.5 Tally pill (signature component)
@@ -439,7 +439,7 @@ The NumCheck version of a crowd vote. A pill with two halves:
 - Right: `check` icon + count of Safe reports, in `risk-low-text`.
 - Divider: 1px `hairline`.
 - Screen reader label: "11 problem reports, 2 safe reports".
-- Shown on every feed card and under the risk banner.
+- Shown on every feed card. The number page shows the same counts in its category breakdown instead.
 
 ### 7.6 Number card (feed)
 
@@ -469,7 +469,7 @@ In the sketches, ▲, ✓ and ■ stand for lucide icons; they are not character
 
 ### 7.8 Category breakdown
 
-One row per category with reports:
+One row per category with reports, shown only when there is more than one category:
 
 ```
 Scam            ███████████░░░░  8
@@ -485,7 +485,7 @@ Safe            █░░░░░░░░░░░░░░  1
 - Violet `risk-disputed-surface` fill, no border, for the same reason as the risk banner.
 - Title: `scale` icon + "Response from the number's owner" in `ui`.
 - Text in `body`, ink.
-- Shown above the report list.
+- Shown right below the risk banner, so visitors read the owner's side together with the risk level.
 
 ### 7.10 Forms
 
@@ -501,7 +501,7 @@ Safe            █░░░░░░░░░░░░░░  1
 | State | Treatment |
 |---|---|
 | Loading | Static skeleton blocks in `hairline` color, same shape as the content. No pulse: nothing animates unless it is live |
-| Empty | Centered icon, short sentence in `body`, one primary action. Example: "No reports yet for this number. Be the first to report it." |
+| Empty | Centered icon, short sentence in `body`, one primary action. Example: "No reports yet. That does not mean this number is safe. If it called you and something felt wrong, report it." |
 | Error | `sidebar-card` style card with alert icon, a plain-language message and a "Try again" button |
 | Toast | Level-2 surface card, bottom center on mobile, top right on desktop, auto-hide after 5 seconds |
 
@@ -539,7 +539,7 @@ These rules keep the UI from looking generic or machine-made.
 - Placeholders are short examples, not instructions: "077 123 4567".
 - Counts always say what they count and from where: "12 reports", "8 said Scam", never a bare "12!!".
 - Neutral about people: "12 people reported this number as Scam", never "This is a scammer".
-- Numbers use one format everywhere: local format first (`077 123 4567`), international below (`+94 77 123 4567`).
+- Numbers use one format everywhere on the page: the local format (`077 123 4567`). The international format (`+94 77 123 4567`) is only in the page title and description, for search engines.
 
 ### 8.4 Never
 

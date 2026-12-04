@@ -24,7 +24,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 The database rules (constraints, row-level security and triggers) are tested with [pgTAP](https://pgtap.org) test files in `supabase/tests/database/`. Each file runs inside a transaction that is rolled back at the end, so the tests never change your local data.
 
-Start the local database (Docker must be running), then run the tests:
+CI runs them in the `db` job on every pull request. To run them on your own machine as well, you need Docker:
 
 ```bash
 npm run db:start
@@ -41,11 +41,9 @@ The tests cover:
 
 They do not cover what happens when two requests arrive at the same moment (the locks in the rate limit, brigading and flag triggers), because pgTAP runs on a single connection.
 
-CI runs the same tests in the `db` job on every pull request.
-
 > Never run `supabase test db --remote`. The tests create users and reports while they run, so they belong on the local database only.
 
-After changing a migration, run `npm run db:reset` to rebuild the local database and `npm run db:types` to regenerate `src/types/database.ts`.
+After a new migration has been applied to `numcheck-prod`, run `npm run db:types` to regenerate `src/types/database.ts`.
 
 ## Learn More
 

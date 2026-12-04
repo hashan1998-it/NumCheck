@@ -86,13 +86,13 @@ A standalone web application. Users access it through a browser on mobile or des
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-PAGE-01 | Each number shall have a public page at a stable URL (for example `/number/94771234567`). | Must |
-| FR-PAGE-02 | The page shall show the number's risk level (see 3.5), total report count and a breakdown by category. | Must |
+| FR-PAGE-02 | The page shall show the number's risk level (see 3.5), total report count and, when the reports have more than one category, a breakdown by category. | Must |
 | FR-PAGE-03 | The page shall list visible reports, newest first, with category, call/SMS type, description and date. | Must |
 | FR-PAGE-04 | Reporter identity shall never be shown publicly. | Must |
 | FR-PAGE-05 | Wording shall be neutral and factual, for example "5 users reported this number as Scam", never "This person is a scammer". | Must |
 | FR-PAGE-06 | A number with no reports shall show "No reports yet" and a prompt to report it. | Must |
 | FR-PAGE-07 | If the number has a verified owner response, it shall be shown clearly above the reports. | Should |
-| FR-PAGE-08 | The page shall include a "This is my number" link to the dispute form. | Must |
+| FR-PAGE-08 | The page of a number with reports shall include a link for its owner to dispute them, which leads to the dispute form. | Must |
 
 ### 3.3 Authentication
 
@@ -124,7 +124,7 @@ A standalone web application. Users access it through a browser on mobile or des
 | FR-RISK-03 | Age weight shall be 1 for reports up to 180 days old, 0.5 for 181–365 days, and 0.25 for older reports. | Must |
 | FR-RISK-04 | Spam/marketing reports shall count at half weight in the negative score. | Must |
 | FR-RISK-05 | Net score = sum of negative report weights − sum of Safe vote weights. | Must |
-| FR-RISK-06 | Risk level shall be: **Unverified** if fewer than 3 visible reports; otherwise **Low 🟢** if net < 1, **Medium 🟡** if 1 ≤ net < 3, **High 🔴** if net ≥ 3. | Must |
+| FR-RISK-06 | Risk level shall be: **Unverified** if fewer than 3 visible reports; otherwise **Low 🟢** if net < 1 and at least half of the reports are Safe (**Unverified** if fewer are), **Medium 🟡** if 1 ≤ net < 3, **High 🔴** if net ≥ 3. | Must |
 | FR-RISK-07 | If a number has a verified, open dispute, High shall be shown as **Disputed ⚖️** instead. | Must |
 | FR-RISK-08 | Thresholds and weights shall be stored as configuration, not hard-coded, so they can be tuned. | Should |
 

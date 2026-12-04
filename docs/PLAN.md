@@ -150,12 +150,12 @@ Pure TypeScript, no database or UI. Write the tests first.
   - `RiskBadge`, `RiskBanner`, `TallyPill` and `NumberCard` components follow DESIGN.md 7.3 – 7.6.
   - Phone numbers everywhere use the monospace `number` type tokens.
 
-- [ ] **T-031 Home search** (S) — FR-SEARCH-04, FR-SEARCH-05
+- [x] **T-031 Home search** (S) — FR-SEARCH-04, FR-SEARCH-05
   - Search box normalizes input and redirects to `/number/[digits]`.
   - Invalid input shows an inline error and keeps the typed text.
 
 - [ ] **T-032 Number page** (L) — FR-PAGE-01 – 08, NFR-SEO-01, NFR-PERF-01
-  - Server-rendered page shows both number formats, risk badge, report count, category breakdown and visible reports (newest first).
+  - Server-rendered page shows the number, risk badge, report count, category breakdown and visible reports (newest first).
   - A number with no reports shows "No reports yet" and a report button.
   - Wording is neutral (FR-PAGE-05). No reporter identity anywhere in the HTML.
   - Published owner response is shown above the reports.
@@ -242,6 +242,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 - [ ] **T-073 Production setup** (M) — NFR-COST-01
   - Migrations applied to `numcheck-prod`. Production env variables on Vercel checked (set in T-006).
+  - Sample data removed from `numcheck-prod`: reports, flags, disputes, numbers, audit log and every `@numcheck.test` account.
   - Google OAuth configured for the production URL.
   - Admin account created in production.
 

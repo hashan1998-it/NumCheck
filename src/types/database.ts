@@ -7,6 +7,11 @@ export type Json =
   | Json[];
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1";
+  };
   graphql_public: {
     Tables: {
       [_ in never]: never;
@@ -259,9 +264,24 @@ export type Database = {
       };
     };
     Views: {
+      public_disputed_numbers: {
+        Row: {
+          number_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "disputes_number_id_fkey";
+            columns: ["number_id"];
+            isOneToOne: false;
+            referencedRelation: "phone_numbers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       public_owner_responses: {
         Row: {
-          number_id: string;
+          number_id: string | null;
           owner_response: string | null;
         };
         ComputedFields: never;
