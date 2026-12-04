@@ -1,6 +1,6 @@
 begin;
 \ir ../helpers.psql
-select plan(29);
+select plan(31);
 
 create temp table ids as
 select
@@ -63,8 +63,8 @@ select ok(
 
 -- These checks prove what a signed-out visitor can do. They can read phone
 -- numbers and visible reports but not held ones, they can submit a dispute
--- but not mark it as verified, and they cannot report, read disputes or
--- read profiles.
+-- but not mark it as verified, and they cannot report, read disputes, read
+-- profiles or see who wrote a report.
 select tests.act_as_visitor();
 
 select is(
@@ -129,11 +129,26 @@ select throws_ok(
   'a visitor cannot read profiles'
 );
 
+select throws_ok(
+  'select user_id from public.reports',
+  '42501',
+  'permission denied for table reports',
+  'a visitor cannot see who wrote a report'
+);
+
 -- These checks prove what a normal signed-in user cannot do. They cannot
 -- report in another user's name, cannot set or change the columns the
--- database owns, cannot read or edit other users' held reports, and cannot
--- read disputes or ban anyone. Their own report and edit still work.
+-- database owns, cannot see who wrote a report, cannot read or edit other
+-- users' held reports, and cannot read disputes or ban anyone. Their own
+-- report and edit still work.
 select tests.act_as((select user_a from ids));
+
+select throws_ok(
+  'select user_id from public.reports',
+  '42501',
+  'permission denied for table reports',
+  'a user cannot see who wrote a report'
+);
 
 select throws_ok(
   $$
@@ -197,7 +212,7 @@ select lives_ok(
   $$
     update public.reports
     set description = 'My edited report text'
-    where user_id = auth.uid()
+    where description = 'My own report text'
   $$,
   'a user can edit their own report'
 );
@@ -214,7 +229,7 @@ select is(
 
 update public.reports
 set description = 'Changed by someone else'
-where user_id = (select user_b from ids);
+where id = (select visible_report from ids);
 
 select is(
   (select count(*)::int from public.disputes),
