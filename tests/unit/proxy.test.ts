@@ -7,11 +7,19 @@ import { proxy } from "@/proxy";
 vi.mock("@supabase/ssr", () => ({ createServerClient: vi.fn() }));
 
 /**
- * This is the database as the proxy sees it in these tests. It can have a
- * signed-in visitor or not, and it always renews the session, so every test can
- * check what happens to the new cookies.
+ * This is the database as the proxy sees it in these tests. The visitor can be
+ * signed in or not and can be an admin or not. It always renews the session, so
+ * every test can check what happens to the new cookies.
  */
-function mockSupabase({ isSignedIn }: { isSignedIn: boolean }) {
+function mockSupabase({
+  isSignedIn,
+  isAdmin = false,
+}: {
+  isSignedIn: boolean;
+  isAdmin?: boolean | null;
+}) {
+  const rpc = vi.fn(async () => ({ data: isAdmin }));
+
   vi.mocked(createServerClient).mockImplementation(((
     _url: string,
     _key: string,
@@ -26,7 +34,10 @@ function mockSupabase({ isSignedIn }: { isSignedIn: boolean }) {
         return { data: isSignedIn ? { claims: {} } : null, error: null };
       },
     },
+    rpc,
   })) as never);
+
+  return rpc;
 }
 
 /**
@@ -117,5 +128,53 @@ describe("pages that need an account", () => {
     const response = await proxy(request(path, "POST"));
 
     expect(response.headers.get("x-middleware-next")).toBe("1");
+  });
+});
+
+/**
+ * These tests check that only admins can open admin pages, and that everyone
+ * else gets the same answer as for a page that does not exist. If the database
+ * does not say that someone is an admin, they are not let in.
+ */
+describe("admin pages", () => {
+  it.each([
+    ["signed-out visitors", { isSignedIn: false }],
+    ["signed-in users", { isSignedIn: true }],
+    ["anyone the database cannot check", { isSignedIn: true, isAdmin: null }],
+  ])("are not found for %s", async (_who, visitor) => {
+    mockSupabase(visitor);
+
+    for (const method of ["GET", "POST"]) {
+      const response = await proxy(request("/admin/users", method));
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get("x-middleware-next")).toBeNull();
+      expect(response.cookies.get("session")?.value).toBe("new");
+    }
+  });
+
+  it("are not found without a database", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+
+    const response = await proxy(request("/admin"));
+
+    expect(response.status).toBe(404);
+  });
+
+  it("load for admins", async () => {
+    const rpc = mockSupabase({ isSignedIn: true, isAdmin: true });
+
+    const response = await proxy(request("/admin/users"));
+
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(rpc).toHaveBeenCalledWith("is_admin");
+  });
+
+  it("are the only pages that ask the database for the role", async () => {
+    const rpc = mockSupabase({ isSignedIn: true });
+
+    await proxy(request("/account"));
+
+    expect(rpc).not.toHaveBeenCalled();
   });
 });

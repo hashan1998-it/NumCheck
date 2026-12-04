@@ -11,11 +11,13 @@ import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/env";
  * renewed one because Next.js does not let them write cookies. The new cookies
  * go to the page and to the browser, so both use the same session. Supabase
  * also sends headers that forbid storing this response, and without them a
- * server in between could hand one visitor's session to somebody else.
+ * server in between could hand one visitor's session to somebody else. Whether
+ * someone is an admin is only asked for admin pages, because the database has
+ * to answer it and other pages should not wait for that.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (!isSupabaseConfigured()) {
-    return respond(request, false);
+    return respond(request, { isSignedIn: false, isAdmin: false });
   }
 
   const { url, publishableKey } = getSupabaseEnv();
@@ -33,7 +35,12 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   });
 
   const { data } = await supabase.auth.getClaims();
-  const response = respond(request, data !== null);
+  const isSignedIn = data !== null;
+  const isAdmin =
+    isSignedIn &&
+    getPageAccess(request.nextUrl.pathname) === "admin" &&
+    (await supabase.rpc("is_admin")).data === true;
+  const response = respond(request, { isSignedIn, isAdmin });
 
   for (const [cookies, headers] of renewals) {
     cookies.forEach(({ name, value, options }) =>
@@ -48,18 +55,28 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * This decides what happens to a request: the page loads, or a signed-out
- * visitor goes to the login page first and comes back afterwards. It has to
- * happen here, because a page starts to send its answer before it knows who is
- * visiting, and then it is too late for a real redirect. A submitted form
- * always goes through, because redirecting it would lose what the visitor
- * typed, so the code that handles the form has to check the session itself.
+ * This decides what happens to a request: the page loads, a signed-out visitor
+ * goes to the login page first and comes back afterwards, or an admin page is
+ * not found for someone who is not an admin. It has to happen here, because a
+ * page starts to send its answer before it knows who is visiting, and then it
+ * is too late for a real redirect or a real 404. Nothing exists at the address
+ * `/404`, so it gives the same page as any other wrong address. A form sent
+ * from a page that needs an account always goes through, because redirecting it
+ * would lose what the visitor typed, so the code that handles the form has to
+ * check the session itself.
  */
-function respond(request: NextRequest, isSignedIn: boolean): NextResponse {
+function respond(
+  request: NextRequest,
+  { isSignedIn, isAdmin }: { isSignedIn: boolean; isAdmin: boolean },
+): NextResponse {
   const { pathname, search } = request.nextUrl;
-  const needsLogin = getPageAccess(pathname) === "signed-in" && !isSignedIn;
+  const access = getPageAccess(pathname);
 
-  if (needsLogin && request.method !== "POST") {
+  if (access === "admin" && !isAdmin) {
+    return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+  }
+
+  if (access === "signed-in" && !isSignedIn && request.method !== "POST") {
     const loginPath = toLoginPath(pathname + search);
 
     return NextResponse.redirect(new URL(loginPath, request.url));
