@@ -174,7 +174,7 @@ Pure TypeScript, no database or UI. Write the tests first.
 
 ### Phase 4 – Auth and reporting (Sprint 3)
 
-- [ ] **T-040 Login** (M) — FR-AUTH-01
+- [x] **T-040 Login** (M) — FR-AUTH-01
   - Google sign-in works on the dev and production URLs. Previews have no database, so the login page there says that sign-in is not available.
   - After login the user returns to the page they came from.
   - Signed-in users see a "Sign out" button in the nav bar instead of "Sign in".
