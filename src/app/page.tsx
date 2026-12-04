@@ -11,20 +11,24 @@ import { SearchPill } from "@/components/search-pill";
 /**
  * This is the home page. Its search box comes first, because most visitors
  * arrive while an unknown number is calling or has just called, and they want
- * to check that one number before they do anything else. The recent reports
- * below it load on their own, so the search box never waits for them.
+ * to check that one number before they do anything else. It has a tall section
+ * to itself, so the reports below do not compete with it, but the first of them
+ * still shows at the bottom of the screen. The reports load on their own, so
+ * the search box never waits for them.
  */
 export default async function Home() {
   const t = await getTranslations("Home");
 
   return (
-    <main className="mx-auto flex w-full max-w-260 flex-1 flex-col gap-10 px-4 py-10">
-      <div className="flex flex-col items-start gap-4">
-        <h1 className="text-display text-ink">{t("title")}</h1>
-        <p className="text-lead text-ink-secondary">{t("lead")}</p>
+    <main className="flex flex-1 flex-col">
+      <section className="flex min-h-120 flex-col items-center justify-center gap-4 border-b border-hairline bg-surface px-4 py-10">
+        <h1 className="text-center text-display text-ink">{t("title")}</h1>
+        <p className="text-center text-lead text-balance text-ink-secondary">
+          {t("lead")}
+        </p>
         <SearchPill />
-      </div>
-      <section className="flex w-full max-w-171 flex-col gap-3">
+      </section>
+      <section className="mx-auto flex w-full max-w-179 flex-col gap-3 px-4 py-10">
         <h2 className="text-heading text-ink">{t("recent")}</h2>
         <RecentReportsError>
           <Suspense fallback={<RecentReportsLoading />}>
