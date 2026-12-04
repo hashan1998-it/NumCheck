@@ -164,7 +164,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - On desktop, number pages show a compact search pill in the nav bar (DESIGN.md 7.12, moved here from T-030).
 
 - [ ] **T-033 Recent reports feed** (S) — FR-FEED-01, FR-FEED-02
-  - Home page shows the 20 most recent visible reports with number, category, risk badge and relative time.
+  - Home page shows the 20 most recent visible reports with number, category, risk badge and relative time. A number with several of them appears once, with its newest report.
   - Held and removed reports never appear.
 
 ### Phase 4 – Auth and reporting (Sprint 3)

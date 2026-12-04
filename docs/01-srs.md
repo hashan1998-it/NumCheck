@@ -152,7 +152,7 @@ A standalone web application. Users access it through a browser on mobile or des
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-FEED-01 | The home page shall show the 20 most recent visible reports with number, category, risk level and time. | Must |
+| FR-FEED-01 | The home page shall show the 20 most recent visible reports with number, category, risk level and time. A number with several of them shall appear once, with its newest report. | Must |
 | FR-FEED-02 | Numbers in the feed shall show their current risk level, including Unverified. | Must |
 
 ### 3.9 Admin
