@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatInternational,
   formatLocal,
+  fromDigits,
   normalizePhone,
   toDigits,
 } from "@/lib/phone";
@@ -118,4 +119,25 @@ describe("formatInternational", () => {
   it("returns text that is not a number unchanged", () => {
     expect(formatInternational("hello")).toBe("hello");
   });
+});
+
+/**
+ * These tests check that a number page opens only for the one address that
+ * belongs to its number. If other ways of writing the number worked too, search
+ * engines would see the same page at several addresses.
+ */
+describe("fromDigits", () => {
+  it.each([
+    ["94771234567", "+94771234567"],
+    ["447911123456", "+447911123456"],
+  ])("reads %j as %s", (digits, e164) => {
+    expect(fromDigits(digits)).toBe(e164);
+  });
+
+  it.each(["0771234567", "+94771234567", "94 771234567", "9477", "hello", ""])(
+    "rejects %j",
+    (digits) => {
+      expect(fromDigits(digits)).toBeNull();
+    },
+  );
 });

@@ -100,6 +100,18 @@ export function toDigits(e164: string): string {
 }
 
 /**
+ * This turns the digits from a number page's URL back into the stored number, so
+ * `94771234567` becomes `+94771234567`. It returns `null` for anything that is
+ * not exactly what `toDigits` writes, such as `0771234567`, so every number has
+ * only one address and search engines do not list the same page twice.
+ */
+export function fromDigits(digits: string): string | null {
+  const result = normalizePhone(`+${digits}`);
+
+  return result.ok && toDigits(result.e164) === digits ? result.e164 : null;
+}
+
+/**
  * This shows a stored number the way people normally read it. A Sri Lankan
  * number is shown in the local form, such as `077 123 4567`. A number from
  * another country is shown in the international form, such as `+44 7911
