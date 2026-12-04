@@ -167,7 +167,7 @@ Pure TypeScript, no database or UI. Write the tests first.
   - Home page shows the 20 most recent visible reports with number, category, risk badge and relative time. A number with several of them appears once, with its newest report.
   - Held and removed reports never appear.
 
-- [ ] **T-034 Sidebar** (S) — DESIGN.md 4.2
+- [x] **T-034 Sidebar** (S) — DESIGN.md 4.2
   - On desktop, number pages have a 300px sidebar with a "How NumCheck works" card and a "Reporting guidelines" card.
   - On mobile, the cards come after the main content.
   - The home page has no sidebar. It has a "How NumCheck works" section after the recent reports.
