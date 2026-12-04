@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { summarizeReports } from "@/lib/report";
+import { findTopCategory, summarizeReports } from "@/lib/report";
 import type { ReportCategory } from "@/lib/risk";
 
 /**
@@ -48,6 +48,34 @@ describe("summarizeReports", () => {
       problems: 0,
       safe: 0,
       categories: [],
+    });
+  });
+});
+
+/**
+ * These tests check which category the banner names next to the risk level. The
+ * two must agree: "High risk" above "3 said Safe" would leave visitors unsure
+ * whether to pick up.
+ */
+describe("findTopCategory", () => {
+  const { categories } = summarizeReports(
+    reports("safe", "safe", "safe", "lottery", "scam", "scam"),
+  );
+
+  it.each(["medium", "high"] as const)(
+    "names the most reported problem for %s",
+    (level) => {
+      expect(findTopCategory(categories, level)).toEqual({
+        category: "scam",
+        count: 2,
+      });
+    },
+  );
+
+  it("names safe for low", () => {
+    expect(findTopCategory(categories, "low")).toEqual({
+      category: "safe",
+      count: 3,
     });
   });
 });

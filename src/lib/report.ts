@@ -1,4 +1,4 @@
-import type { ReportCategory } from "@/lib/risk";
+import type { ReportCategory, RiskLevel } from "@/lib/risk";
 
 /**
  * This is how a scam reached the person who reports it: a phone call, an SMS
@@ -61,4 +61,19 @@ export function summarizeReports(
     safe: counts.safe,
     categories,
   };
+}
+
+/**
+ * This picks the category that the risk banner names, so that it agrees with
+ * the risk level. A low risk number names safe, and any other level names the
+ * problem that most people reported, even when more people chose safe than any
+ * single problem.
+ */
+export function findTopCategory(
+  categories: readonly CategoryCount[],
+  level: RiskLevel,
+): CategoryCount | undefined {
+  return categories.find(
+    ({ category }) => (category === "safe") === (level === "low"),
+  );
 }

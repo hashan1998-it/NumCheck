@@ -389,14 +389,13 @@ The visual design system (colors, type, spacing, components) is defined in [DESI
 │ │ ■ High risk              │ │
 │ │ 12 users reported this   │ │
 │ └──────────────────────────┘ │
+│ Owner response (if any)      │
 │                              │
 │ Scam ██████████ 8            │
 │ Fake bank ███ 3              │
 │ Safe █ 1                     │
 │                              │
 │ [ Report this number ]       │
-├──────────────────────────────┤
-│ Owner response (if any)      │
 ├──────────────────────────────┤
 │ Reports                      │
 │ Scam · Call · 2 days ago     │

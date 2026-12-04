@@ -9,11 +9,10 @@ import { OwnerResponse } from "@/components/owner-response";
 import { PhoneNumber } from "@/components/phone-number";
 import { ReportCard } from "@/components/report-card";
 import { RiskBanner } from "@/components/risk-banner";
-import { TallyPill } from "@/components/tally-pill";
 import { Button } from "@/components/ui/button";
 import { getNumberDetails } from "@/lib/number-page";
 import { formatInternational, formatLocal, fromDigits } from "@/lib/phone";
-import { summarizeReports } from "@/lib/report";
+import { findTopCategory, summarizeReports } from "@/lib/report";
 import { calculateRisk } from "@/lib/risk";
 
 /**
@@ -63,7 +62,7 @@ export default async function NumberPage({
   const { reports, ownerResponse, hasVerifiedDispute } = details;
   const now = new Date();
   const { level } = calculateRisk(reports, hasVerifiedDispute, now);
-  const { problems, safe, categories } = summarizeReports(reports);
+  const { categories } = summarizeReports(reports);
   const reportButton = (
     <Button asChild>
       <Link href={`/number/${digits}/report`}>{t("report")}</Link>
@@ -91,24 +90,25 @@ export default async function NumberPage({
         </div>
       ) : (
         <>
-          <div className="flex flex-col items-start gap-3">
-            <RiskBanner
-              level={level}
-              reportCount={reports.length}
-              topCategory={categories[0]}
-              className="w-full"
-            />
-            <TallyPill problems={problems} safe={safe} />
-          </div>
-          <section className="flex flex-col gap-3 rounded-lg border border-hairline bg-surface p-4">
-            <h2 className="text-heading text-ink">{t("breakdown")}</h2>
-            <CategoryBreakdown categories={categories} />
-          </section>
+          <RiskBanner
+            level={level}
+            reportCount={reports.length}
+            topCategory={findTopCategory(categories, level)}
+          />
+          {ownerResponse && <OwnerResponse text={ownerResponse} />}
+          {categories.length > 1 && (
+            <section className="flex flex-col gap-3 rounded-lg border border-hairline bg-surface p-4">
+              <h2 className="text-heading text-ink">{t("breakdown")}</h2>
+              <CategoryBreakdown categories={categories} />
+            </section>
+          )}
           <div>{reportButton}</div>
         </>
       )}
 
-      {ownerResponse && <OwnerResponse text={ownerResponse} />}
+      {reports.length === 0 && ownerResponse && (
+        <OwnerResponse text={ownerResponse} />
+      )}
 
       {reports.length > 0 && (
         <section className="flex flex-col gap-3">

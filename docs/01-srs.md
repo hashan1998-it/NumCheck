@@ -86,7 +86,7 @@ A standalone web application. Users access it through a browser on mobile or des
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-PAGE-01 | Each number shall have a public page at a stable URL (for example `/number/94771234567`). | Must |
-| FR-PAGE-02 | The page shall show the number's risk level (see 3.5), total report count and a breakdown by category. | Must |
+| FR-PAGE-02 | The page shall show the number's risk level (see 3.5), total report count and, when the reports have more than one category, a breakdown by category. | Must |
 | FR-PAGE-03 | The page shall list visible reports, newest first, with category, call/SMS type, description and date. | Must |
 | FR-PAGE-04 | Reporter identity shall never be shown publicly. | Must |
 | FR-PAGE-05 | Wording shall be neutral and factual, for example "5 users reported this number as Scam", never "This person is a scammer". | Must |
